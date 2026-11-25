@@ -37937,7 +37937,7 @@ MonoBehaviour:
   smoothCameraRotation: 12
   cullingLayer:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 64
   lockCamera: 0
   rightOffset: 0
   defaultDistance: 2.5

@@ -53,6 +53,7 @@ public class StealthKillController : MonoBehaviour
     private MonoBehaviour invectorInput;
     private MonoBehaviour invectorController;
     private CharacterController characterController;
+    private Rigidbody rb;
 
     private void Awake()
     {
@@ -68,6 +69,7 @@ public class StealthKillController : MonoBehaviour
             invectorController = GetComponent("vThirdPersonMotor") as MonoBehaviour;
 
         characterController = GetComponent<CharacterController>();
+        rb = GetComponent<Rigidbody>();
     }
 
     private void Update()
@@ -208,10 +210,28 @@ public class StealthKillController : MonoBehaviour
         if (invectorInput != null) invectorInput.enabled = false;
         if (invectorController != null) invectorController.enabled = false;
         if (characterController != null) characterController.enabled = false;
+
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;      // Unity 6; em versões antigas: rb.velocity
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true;                 // impede qualquer deslize/física
+        }
+
+        // zera a locomoção do Animator para não misturar com o takedown
+        if (playerAnimator != null)
+        {
+            playerAnimator.SetFloat("InputMagnitude", 0f);
+            playerAnimator.SetFloat("InputHorizontal", 0f);
+            playerAnimator.SetFloat("InputVertical", 0f);
+        }
     }
 
     private void UnlockPlayer()
     {
+        if (rb != null)
+            rb.isKinematic = false;
+
         if (invectorInput != null) invectorInput.enabled = true;
         if (invectorController != null) invectorController.enabled = true;
         if (characterController != null) characterController.enabled = true;
@@ -262,19 +282,36 @@ public class StealthKillController : MonoBehaviour
         transform.position = target.TakedownPoint.position;
         transform.rotation = target.TakedownPoint.rotation;
 
+        bool oldRootMotion = playerAnimator.applyRootMotion;
+        playerAnimator.applyRootMotion = false;
+
         playerAnimator.Play(playerStateName, 0, 0f);
 
         StartCoroutine(PlayKickSounds(target, makesNoise));
 
-        yield return new WaitForSeconds(hitDelay);
+        // mantém o player fixo no ponto durante toda a animação (rede de segurança)
+        Vector3 lockedPos = target.TakedownPoint.position;
+        Quaternion lockedRot = target.TakedownPoint.rotation;
 
-        enemyAnimator.Play(enemyStateName, 0, 0f);
+        bool enemyPlayed = false;
+        float elapsed = 0f;
+        while (elapsed < animDuration)
+        {
+            transform.SetPositionAndRotation(lockedPos, lockedRot);
 
-        float remainingTime = animDuration - hitDelay;
-        if (remainingTime > 0)
-            yield return new WaitForSeconds(remainingTime);
+            if (!enemyPlayed && elapsed >= hitDelay)
+            {
+                enemyAnimator.Play(enemyStateName, 0, 0f);
+                enemyPlayed = true;
+            }
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
 
         target.FinishTakedown();
+
+        playerAnimator.applyRootMotion = oldRootMotion;
 
         UnlockPlayer();
         isDoingTakedown = false;
