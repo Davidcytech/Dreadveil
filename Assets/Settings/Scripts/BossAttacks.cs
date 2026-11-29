@@ -7,17 +7,25 @@ public class BossAttacks : MonoBehaviour
     private Boss boss;
     private Transform player;
     private Player playerScript;
-    
-    // bomba de espihnos
+
+    // Bomba de espinhos
+    [Header("Spike Attack")]
     public float spikeRange = 12f;
     public int spikeCount = 6;
     public float spikeInterval = 0.6f;
     public float spikeDelay = 1f;
     public float spikeRadius = 1f;
     public float spikeDamage = 2000f;
-    public float spikeAnimDuration = 1.5f;   // duração do clip de ataque
+    public float spikeAnimDuration = 1.5f;
 
-    //slam attack
+    [Header("Spike Prefab")]
+    [SerializeField] private GameObject spikePrefab;
+    [SerializeField] private float spikeHeightOffset = 0.75f;
+    [SerializeField] private float spikeLifetime = 0.4f;
+    [SerializeField] private Vector3 spikeScale = Vector3.one;
+
+    // Slam attack
+    [Header("Slam Attack")]
     public float slamTriggerRange = 4.5f;
     public float slamRadius = 3.5f;
     public float slamWindup = 1.2f;
@@ -39,7 +47,6 @@ public class BossAttacks : MonoBehaviour
 
     public IEnumerator SpikeAttack()
     {
-        // 1) Fase da animação: parado, virado para o player, uma única vez
         boss.SetChasingDuringAttack(false);
         FaceTarget(player.position);
         boss.PlayAttackAnimation();
@@ -49,7 +56,6 @@ public class BossAttacks : MonoBehaviour
         if (boss.IsDead || player == null)
             yield break;
 
-        // 2) Fase dos espinhos: persegue o player enquanto caem
         boss.SetChasingDuringAttack(true);
 
         for (int i = 0; i < spikeCount; i++)
@@ -66,64 +72,82 @@ public class BossAttacks : MonoBehaviour
 
     private IEnumerator SpikeRoutine(Vector3 pos)
     {
-        GameObject warning = CreateDisc(pos,spikeRadius,new Color(1f, 0.2f, 0.2f));
+        GameObject warning = CreateDisc(
+            pos,
+            spikeRadius,
+            new Color(1f, 0.2f, 0.2f)
+        );
+
         yield return new WaitForSeconds(spikeDelay);
 
-        if (warning != null){
+        if (warning != null)
             Destroy(warning);
-        }    
 
-        if (boss.IsDead || player == null){
+        if (boss.IsDead || player == null)
             yield break;
+
+        // Instancia o prefab escolhido no Inspector
+        GameObject spike = null;
+
+        if (spikePrefab != null)
+        {
+            spike = Instantiate(
+                spikePrefab,
+                pos + Vector3.up * spikeHeightOffset,
+                Quaternion.identity
+            );
+
+            spike.transform.localScale = spikeScale;
         }
-        GameObject spike = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        else
+        {
+            Debug.LogWarning("BossAttacks: Não foi atribuído um Spike Prefab!");
+        }
 
-        Destroy(spike.GetComponent<Collider>());
-
-        spike.transform.position = pos + Vector3.up * 0.75f;
-
-        spike.transform.localScale = new Vector3(spikeRadius * 0.6f, 0.75f,spikeRadius * 0.6f);
-
-        SetColor(spike, new Color(0.3f, 0.3f, 0.3f));
-
-        if (playerScript != null && FlatDistance(player.position, pos) <= spikeRadius)
+        // Aplica dano
+        if (playerScript != null &&
+            FlatDistance(player.position, pos) <= spikeRadius)
         {
             playerScript.TakeDamage(spikeDamage);
         }
 
-        yield return new WaitForSeconds(0.4f);
+        yield return new WaitForSeconds(spikeLifetime);
 
-        if (spike != null){
+        if (spike != null)
             Destroy(spike);
-        }
     }
 
     public IEnumerator SlamAttack()
     {
-        if (player != null) FaceTarget(player.position);
+        if (player != null)
+            FaceTarget(player.position);
+
         boss.PlayAttackAnimation();
 
-        GameObject warning = CreateDisc(transform.position,slamRadius,new Color(1f, 0.5f, 0f));
+        GameObject warning = CreateDisc(
+            transform.position,
+            slamRadius,
+            new Color(1f, 0.5f, 0f)
+        );
+
         float t = 0f;
 
         while (t < slamWindup)
         {
             if (boss.IsDead)
             {
-                if (warning != null){
+                if (warning != null)
                     Destroy(warning);
-                }
+
                 yield break;
             }
 
             t += Time.deltaTime;
 
-            float s = Mathf.Lerp(0.2f,1f,t / slamWindup) * slamRadius * 2f;
+            float s = Mathf.Lerp(0.2f, 1f, t / slamWindup) * slamRadius * 2f;
 
             if (warning != null)
-            {
-                warning.transform.localScale =new Vector3(s, 0.02f, s);
-            }
+                warning.transform.localScale = new Vector3(s, 0.02f, s);
 
             yield return null;
         }
@@ -136,7 +160,8 @@ public class BossAttacks : MonoBehaviour
 
         bool inRadius = FlatDistance(player.position, transform.position) <= slamRadius;
 
-        bool jumped =jumpDodgeHeight > 0f &&player.position.y - transform.position.y> jumpDodgeHeight;
+        bool jumped = jumpDodgeHeight > 0f &&
+                      player.position.y - transform.position.y > jumpDodgeHeight;
 
         if (playerScript != null && inRadius && !jumped)
             playerScript.TakeDamage(slamDamage);
@@ -161,15 +186,15 @@ public class BossAttacks : MonoBehaviour
         return Vector3.Distance(a, b);
     }
 
-    private GameObject CreateDisc(Vector3 pos,float radius, Color color)
+    private GameObject CreateDisc(Vector3 pos, float radius, Color color)
     {
         GameObject disc = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
 
         Destroy(disc.GetComponent<Collider>());
 
         disc.transform.position = pos + Vector3.up * 0.05f;
-
         disc.transform.localScale = new Vector3(radius * 2f, 0.02f, radius * 2f);
+
         SetColor(disc, color);
 
         return disc;
