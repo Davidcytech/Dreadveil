@@ -93,6 +93,7 @@ public class Player : MonoBehaviour
         }
 
         SetLongRangeText(knifeUnlocked);
+        ApplyCheckpoint();
     }
 
     private void Update()
@@ -471,7 +472,7 @@ public class Player : MonoBehaviour
         yield return new WaitForSecondsRealtime(3f);
 
         Time.timeScale = 1f;
-
+        CheckpointData.DiscardPending();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
@@ -569,6 +570,55 @@ public class Player : MonoBehaviour
 
             Debug.Log("Faca Desbloqueada!");
         }
+    }
+
+        // chamado pelo Checkpoint
+    public void SaveCheckpoint(Vector3 pos, Quaternion rot)
+    {
+        CheckpointData.hasCheckpoint = true;
+        CheckpointData.sceneName = SceneManager.GetActiveScene().name;
+        CheckpointData.position = pos;
+        CheckpointData.rotation = rot;
+
+        CheckpointData.health = health;
+        CheckpointData.energy = energy;
+        CheckpointData.energyPowerupTime = timerEpoweup;
+        CheckpointData.shield = hasShieldPowerup;
+        CheckpointData.knifeUnlocked = knifeUnlocked;
+        CheckpointData.hasDynamite = hasdynamite;
+        CheckpointData.collectables = collectabelsOwend;
+        CheckpointData.minigamesDone = minigamesCompletos;   
+
+        CheckpointData.Commit();
+        Debug.Log("Checkpoint guardado");
+    }
+
+    private void ApplyCheckpoint()
+    {
+        if (!CheckpointData.hasCheckpoint) return;
+        if (CheckpointData.sceneName != SceneManager.GetActiveScene().name) return;
+
+        health = CheckpointData.health;
+        energy = CheckpointData.energy;
+        timerEpoweup = CheckpointData.energyPowerupTime;
+        hasShieldPowerup = CheckpointData.shield;
+        knifeUnlocked = CheckpointData.knifeUnlocked;
+        hasdynamite = CheckpointData.hasDynamite;
+        collectabelsOwend = CheckpointData.collectables;
+        minigamesCompletos = CheckpointData.minigamesDone;
+        if (BigDoorManager.Instance != null)
+        BigDoorManager.Instance.AtualizarPortas(minigamesCompletos, true);   
+
+        transform.SetPositionAndRotation(CheckpointData.position, CheckpointData.rotation);
+
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.position = CheckpointData.position;
+            rb.linearVelocity = Vector3.zero;
+        }
+
+        Physics.SyncTransforms();
     }
 
     // Chamado pelo MinigamePC2 quando o jogador ganha um minigame.

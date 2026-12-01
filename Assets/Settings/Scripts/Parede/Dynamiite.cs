@@ -4,9 +4,16 @@ public class Dynamite : MonoBehaviour
 {
     public float distanciaInteracao = 3f; 
     private Transform player;
+    public string id = "Dinamite"; 
 
     void Start()
     {
+        if (CheckpointData.IsDone(id))
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) player = p.transform;
     }
@@ -22,6 +29,7 @@ public class Dynamite : MonoBehaviour
             if (scriptPlayer != null)
             {
                 scriptPlayer.ApanharDinamite();
+                CheckpointData.MarkDone(id); 
                 Destroy(gameObject); 
             }
         }

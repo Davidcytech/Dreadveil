@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class MinigamePC2 : MonoBehaviour
 {
+    [Header("Checkpoint")]                                     // NOVO
+    public string id = "Minigame1_Level2";                     // NOVO: diferente em cada PC
+    public Checkpoint checkpointAoVencer;                      // NOVO: o checkpoint deste PC
+
     [Header("Jogador")]
     public GameObject player;
     public float interactDistance = 2f;
@@ -65,6 +69,13 @@ public class MinigamePC2 : MonoBehaviour
             Debug.LogError(name + ": falta atribuir o CircuitPuzzle!");
         else
             puzzle.OnSolved += OnPuzzleSolved;
+
+        // NOVO: já estava ganho num checkpoint anterior, aparece concluído (sem somar outra vez ao contador)
+        if (CheckpointData.IsDone(id))
+        {
+            IsCompleted = true;
+            SetCompletedVisuals();
+        }
     }
 
     void OnDestroy()
@@ -163,6 +174,22 @@ public class MinigamePC2 : MonoBehaviour
         else
             Debug.LogError(name + ": o objeto Player não tem o script Player!");
 
+        // NOVO: guarda o progresso logo ao ganhar (depois de o contador ser atualizado)
+        CheckpointData.MarkDone(id);
+
+        if (checkpointAoVencer != null && p != null)
+            checkpointAoVencer.Activate(p);
+        else if (checkpointAoVencer == null)
+            Debug.LogWarning(name + ": falta o Checkpoint Ao Vencer, o progresso não fica guardado!");
+
+        SetCompletedVisuals();                                  // ALTERADO: as cores passaram para este método
+
+        Invoke(nameof(CloseMinigame), closeDelay);
+    }
+
+    // NOVO: luz e material verdes
+    void SetCompletedVisuals()
+    {
         if (ThingyLight != null)
             ThingyLight.color = Color.green;
 
@@ -174,8 +201,6 @@ public class MinigamePC2 : MonoBehaviour
             if (hasEmissionColor)
                 material.SetColor("_EmissionColor", Color.green);
         }
-
-        Invoke(nameof(CloseMinigame), closeDelay);
     }
 
     void OnApplicationQuit()

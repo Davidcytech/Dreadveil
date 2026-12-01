@@ -15,6 +15,17 @@ public class Destroy : MonoBehaviour
     public bool jaExplodiu = false;
     public float distanciaInteracao = 3f;
 
+  
+    public string id = "ParedeBoss";                         
+    public Checkpoint checkpointAoExplodir;                   
+
+    // NOVO checkpoint
+    private void Start()
+    {
+        if (CheckpointData.IsDone(id))
+            Destroy(gameObject);
+    }
+
     // Chamado pelo Player: coloca a dinamite e explode passado o tempo.
     public void ExplodirParede()
     {
@@ -71,6 +82,20 @@ public class Destroy : MonoBehaviour
             BigDoorManager.Instance.ResetarPortas();
         }
 
+        // checkpoint
+        CheckpointData.MarkDone(id);
+
+        if (checkpointAoExplodir != null)
+        {
+            Player p = FindFirstObjectByType<Player>();
+
+            if (p != null)
+                checkpointAoExplodir.Activate(p);
+        }
+        else
+        {
+            Debug.LogWarning(name + ": falta o Checkpoint Ao Explodir, o progresso não fica guardado!");
+        }
         // Destrói a parede original.
         Destroy(gameObject);
     }

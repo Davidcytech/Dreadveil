@@ -47,16 +47,16 @@ public class BigDoorManager : MonoBehaviour
     }
 
     // Chamado pelo Player sempre que a contagem de minigames muda.
-    public void AtualizarPortas(int total)
+    public void AtualizarPortas(int total, bool instantaneo = false)
     {
         MinigamesCompletos = total;
 
         Debug.Log("BigDoorManager recebeu: " + MinigamesCompletos + " minigames completos");
 
-        VerificarPorta();
+        VerificarPorta(instantaneo);
     }
 
-    void VerificarPorta()
+    void VerificarPorta(bool instantaneo = false)
     {
         foreach (DoorFragment f in fragmentos)
         {
@@ -64,6 +64,9 @@ public class BigDoorManager : MonoBehaviour
                 MinigamesCompletos >= f.minigamesNecessarios)
             {
                 f.aberto = true;
+                if (instantaneo)   // NOVO: salta a animação (usado no respawn)
+                    f.fragmento.localPosition = f.posicaoFechada + f.deslocamentoAberto;
+                else
                 StartCoroutine(AbrirFragmento(f));
             }
         }
