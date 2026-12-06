@@ -1,12 +1,15 @@
-/*using UnityEngine;
+using UnityEngine;
 
 public class Checkpoint : MonoBehaviour
 {
-    public Transform respawnPoint;      
+    public Transform respawnPoint;      // onde o player reaparece (vazio = este objeto)
+    public bool triggerOnEnter = false; // true = também guarda ao passar pela zona (ex.: boss)
     private bool used;
 
     private void OnTriggerEnter(Collider other)
     {
+        if (!triggerOnEnter) return;
+
         Player player = other.GetComponentInParent<Player>();
         if (player != null) Activate(player);
     }
@@ -19,4 +22,4 @@ public class Checkpoint : MonoBehaviour
         Transform t = respawnPoint != null ? respawnPoint : transform;
         player.SaveCheckpoint(t.position, t.rotation);
     }
-}*/
+}
