@@ -1457,7 +1457,7 @@ Transform:
   m_GameObject: {fileID: 23863395}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.719724, z: -0, w: 0.6942604}
-  m_LocalPosition: {x: -0.03, y: 0, z: 2.31}
+  m_LocalPosition: {x: -5.96, y: 0, z: 5.18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13264,10 +13264,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: UnDestroyed
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 11a603b2cc9feb945a732ef459eec107, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 2334830646326187502, guid: 11a603b2cc9feb945a732ef459eec107, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 70fe0ce0cac959a40a66cd007f8cddea, type: 2}
+    - target: {fileID: 5619302609615435187, guid: 11a603b2cc9feb945a732ef459eec107, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 65702495048144492, guid: 11a603b2cc9feb945a732ef459eec107, type: 3}
@@ -13307,6 +13315,8 @@ MonoBehaviour:
   distanciaInteracao: 3
   id: ParedeBoss
   checkpointAoExplodir: {fileID: 1157637574}
+  textoDetonar: F para detonar a parede
+  textoSemDinamite: "Esta parede parece fr\xE1gil. Precisas de explosivos."
 --- !u!65 &290802578
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -48660,6 +48670,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 15620394}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1423774696
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1423774698}
+  - component: {fileID: 1423774697}
+  m_Layer: 0
+  m_Name: objetivos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1423774697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1423774696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a058ea11fb88a6e4da3299da621bee5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectiveHints
+  minigamesTotal: 3
+  mensagemInicio: "O port\xE3o est\xE1 fechado, precisas de hackear os 3 terminais espalhados pela zona."
+  atrasoInicio: 1.5
+  duracao: 5
+  tamanhoFonte: 26
+--- !u!4 &1423774698
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1423774696}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.52021, y: 0.25208, z: -0.68096}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1429544575
 GameObject:
   m_ObjectHideFlags: 0
@@ -49037,6 +49096,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dynamite
   distanciaInteracao: 3
   id: Dinamite
+  textoApanhar: F para apanhar
+  dicaDepoisDeApanhar: Esta dinamite poderia destruir uma parede fragilizada.
 --- !u!1 &1450082609
 GameObject:
   m_ObjectHideFlags: 0
@@ -73976,3 +74037,4 @@ SceneRoots:
   - {fileID: 1927934406}
   - {fileID: 195348999}
   - {fileID: 604032725}
+  - {fileID: 1423774698}

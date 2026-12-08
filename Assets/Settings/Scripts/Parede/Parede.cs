@@ -15,15 +15,74 @@ public class Destroy : MonoBehaviour
     public bool jaExplodiu = false;
     public float distanciaInteracao = 3f;
 
-  
-    public string id = "ParedeBoss";                         
-    public Checkpoint checkpointAoExplodir;                   
+    public string id = "ParedeBoss";
+    public Checkpoint checkpointAoExplodir;
 
-    // NOVO checkpoint
+    public string textoDetonar = "F para detonar a parede";
+    public string textoSemDinamite = "Esta parede parece frágil. Precisas de explosivos.";
+    private Player player;
+    private Collider col;
+    private bool promptVisivel;
+    private string textoMostrado;
+
+    // checkpoint
     private void Start()
     {
         if (CheckpointData.IsDone(id))
+        {
             Destroy(gameObject);
+            return;
+        }
+
+        player = FindFirstObjectByType<Player>();
+        col = GetComponent<Collider>();
+    }
+
+    private void Update()
+    {
+        if (jaExplodiu || player == null)
+            return;
+
+        // Distância até ao ponto mais próximo da parede (a parede é grande, o pivô pode estar longe)
+        Vector3 pontoMaisProximo = col != null
+            ? col.bounds.ClosestPoint(player.transform.position)
+            : transform.position;
+
+        float distancia = Vector3.Distance(player.transform.position, pontoMaisProximo);
+
+        bool perto = distancia <= distanciaInteracao;
+
+        // Se tem dinamite mostra "detonar", se não tem avisa que precisa de explosivos
+        string texto = player.hasdynamite ? textoDetonar : textoSemDinamite;
+
+        if (perto && (!promptVisivel || texto != textoMostrado))
+        {
+            promptVisivel = true;
+            textoMostrado = texto;
+
+            if (ObjectiveHints.Instance != null)
+                ObjectiveHints.Instance.MostrarPrompt(this, texto);
+        }
+        else if (!perto && promptVisivel)
+        {
+            EsconderPrompt();
+        }
+    }
+
+    private void EsconderPrompt()
+    {
+        promptVisivel = false;
+        textoMostrado = null;
+
+        if (ObjectiveHints.Instance != null)
+            ObjectiveHints.Instance.EsconderPrompt(this);
+    }
+
+    // Não deixa o prompt preso se a parede desaparecer
+    private void OnDestroy()
+    {
+        if (promptVisivel)
+            EsconderPrompt();
     }
 
     // Chamado pelo Player: coloca a dinamite e explode passado o tempo.
@@ -33,6 +92,7 @@ public class Destroy : MonoBehaviour
             return;
 
         jaExplodiu = true;
+        EsconderPrompt();
 
         StartCoroutine(ExplodirComDelay());
     }
@@ -45,8 +105,6 @@ public class Destroy : MonoBehaviour
         {
             // Centro real da parede (usa o collider, não o pivô).
             Vector3 centro = transform.position;
-
-            Collider col = GetComponent<Collider>();
 
             if (col != null)
                 centro = col.bounds.center;

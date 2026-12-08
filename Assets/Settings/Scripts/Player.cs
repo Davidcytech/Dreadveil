@@ -640,6 +640,9 @@ public class Player : MonoBehaviour
             BigDoorManager.Instance.AtualizarPortas(minigamesCompletos);
         else
             Debug.LogError("BigDoorManager.Instance é NULL!");
+            
+        if (ObjectiveHints.Instance != null)                      // NOVO
+        ObjectiveHints.Instance.MinigameConcluido(minigamesCompletos);
     }
 
     public void ApanharDinamite()
