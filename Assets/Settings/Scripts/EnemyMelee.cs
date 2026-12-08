@@ -14,17 +14,17 @@ Referências
     private Collider playerCollider;        // usado para apontar ao centro do player
     private Player playerScript;
 
-/* ===========================================
-Patrulha
-=============================================*/
+    /* ===========================================
+    Patrulha
+    =============================================*/
     public Transform[] patrolPoints;        // pontos por onde o inimigo anda
     private int currentPoint;               // ponto de destino atual
     public float patrolSpeed = 2f;          // velocidade a patrulhar / investigar
     public float chaseSpeed = 5f;           // velocidade a perseguir
 
-/* ===========================================
-Visão e deteção
-=============================================*/
+    /* ===========================================
+    Visão e deteção
+    =============================================*/
     public float sightRange = 10f;          // distância máxima de visão
     public float angle = 90f;               // ângulo do cone de visão
     public float crochSight = 0.5f;         // multiplicador do alcance quando o player está agachado
@@ -33,25 +33,25 @@ Visão e deteção
     public bool playerInSightRange;         // está a ver o player?
     private bool wasPlayerInSightRange;     // estado no frame anterior (para detetar o 1º avistamento)
 
-/* ===========================================
-Audição
-=============================================*/
+    /* ===========================================
+    Audição
+    =============================================*/
     public float searchTime = 4f;           // tempo a procurar quando chega ao local do som
     private bool investigating;             // está a ir investigar um som?
     private bool reachedSound;              // já chegou ao local do som?
     private Vector3 soundPosition;          // local do som
     private float searchTimer;              // temporizador da procura
 
-/* ===========================================
-Susto
-=============================================*/
+    /* ===========================================
+    Susto
+    =============================================*/
     public float scaredTime = 2f;           // tempo parado ao ver o player pela 1ª vez
     private bool isScared;
     private float scaredTimer;
 
-/* ===========================================
-Ataque
-=============================================*/
+    /* ===========================================
+    Ataque
+    =============================================*/
     public float catchDistance = 1.5f;      // distância a que pára e dá o pontapé
     public float damage = 100f;             // dano do pontapé
     public float attackCooldown = 1f;       // tempo entre pontapés
@@ -71,52 +71,52 @@ Ataque
     }
 
     private void Update()
-{
-     // Agent inativo ou fora do NavMesh (ex.: inimigo abatido): não faz nada
-    if (agent == null || !agent.enabled || !agent.isOnNavMesh)
-        return;
-
-     // Animação de andar
-    if (anim != null)
-        anim.SetBool("IsMoving", agent.velocity.magnitude > 0.1f);
-
-    // Deteção
-    playerInSightRange = CanSeePlayer();
-
-    if (playerInSightRange && !wasPlayerInSightRange)
-        StartScare();
-
-    wasPlayerInSightRange = playerInSightRange;
-
-    if (playerInSightRange)
     {
-        investigating = false;
+        // Agent inativo ou fora do NavMesh (ex.: inimigo abatido): não faz nada
+        if (agent == null || !agent.enabled || !agent.isOnNavMesh)
+            return;
 
-        if (isScared)
+        // Animação de andar
+        if (anim != null)
+            anim.SetBool("IsMoving", agent.velocity.magnitude > 0.1f);
+
+        // Deteção
+        playerInSightRange = CanSeePlayer();
+
+        if (playerInSightRange && !wasPlayerInSightRange)
+            StartScare();
+
+        wasPlayerInSightRange = playerInSightRange;
+
+        if (playerInSightRange)
         {
-            Scared();
+            investigating = false;
+
+            if (isScared)
+            {
+                Scared();
+            }
+            else
+            {
+                ChaseAndKick();
+            }
         }
         else
         {
-            ChaseAndKick();
+            // perdeu o player de vista
+            if (isScared) EndScare();
+            SetRunning(false);
+
+            agent.speed = patrolSpeed;
+
+            if (investigating) Investigate();
+            else Patrol();
         }
     }
-    else
-    {
-        // perdeu o player de vista
-        if (isScared) EndScare();
-        SetRunning(false);
 
-        agent.speed = patrolSpeed;
-
-        if (investigating) Investigate();
-        else Patrol();
-    }
-}
-
-/* ===========================================
-Visão
-=============================================*/
+    /* ===========================================
+    Visão
+    =============================================*/
 
     private bool CanSeePlayer()
     {
@@ -144,15 +144,18 @@ Visão
         return false;
     }
 
-/* ===========================================
-Audição
-=============================================*/
+    /* ===========================================
+    Audição
+    =============================================*/
     // Chamado pelo alarme (ou por qualquer outro som)
     public void HearSound(Vector3 position)
     {
+        // respeita o silêncio global (definido no Enemy)
+        if (Enemy.IsSilenced) return;
+
         if (agent == null || !agent.enabled || !agent.isOnNavMesh) return;
         if (playerInSightRange) return;
-        
+
         // raio pequeno, para não saltar para outra zona
         if (!NavMesh.SamplePosition(position, out NavMeshHit navHit, 1.5f, NavMesh.AllAreas))
             return;
@@ -195,9 +198,9 @@ Audição
     }
 
 
-/* ===========================================
-Patrulha
-=============================================*/
+    /* ===========================================
+    Patrulha
+    =============================================*/
 
     private void Patrol()
     {
@@ -224,9 +227,9 @@ Patrulha
         }
     }
 
-/* ===========================================
-Susto
-=============================================*/
+    /* ===========================================
+    Susto
+    =============================================*/
 
     private void Scared()
     {
@@ -251,9 +254,9 @@ Susto
             anim.SetBool("IsScared", false);
     }
 
-/* ===========================================
-Perseguição e ataque
-=============================================*/
+    /* ===========================================
+    Perseguição e ataque
+    =============================================*/
     private void ChaseAndKick()
     {
         float dist = Vector3.Distance(transform.position, player.position);
@@ -281,12 +284,12 @@ Perseguição e ataque
     }
 
     public void DealKickDamage()
-{
-    if (isScared || playerScript == null) return;
+    {
+        if (isScared || playerScript == null) return;
 
-    if (Vector3.Distance(transform.position, player.position) <= catchDistance + 0.5f)
-        playerScript.TakeDamage(damage);
-}
+        if (Vector3.Distance(transform.position, player.position) <= catchDistance + 0.5f)
+            playerScript.TakeDamage(damage);
+    }
 
     private void FacePlayer()
     {

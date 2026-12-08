@@ -382,17 +382,26 @@ public class Player : MonoBehaviour
 
     private void AlertEnemies(float soundRange)
     {
-        Enemy[] enemies = FindObjectsOfType<Enemy>();
+        Vector3 myPos = transform.position;
 
-        foreach (Enemy enemy in enemies)
+        // Inimigos à distância
+        foreach (Enemy enemy in FindObjectsByType<Enemy>(FindObjectsSortMode.None))
         {
             if (enemy == null)
                 continue;
 
-            float distance = Vector3.Distance(transform.position, enemy.transform.position);
+            if (Vector3.Distance(myPos, enemy.transform.position) <= soundRange)
+                enemy.HearSound(myPos);
+        }
 
-            if (distance <= soundRange)
-                enemy.HearSound(transform.position);
+        // Inimigos melee
+        foreach (EnemyMelee melee in FindObjectsByType<EnemyMelee>(FindObjectsSortMode.None))
+        {
+            if (melee == null)
+                continue;
+
+            if (Vector3.Distance(myPos, melee.transform.position) <= soundRange)
+                melee.HearSound(myPos);
         }
     }
 
@@ -572,7 +581,7 @@ public class Player : MonoBehaviour
         }
     }
 
-        // chamado pelo Checkpoint
+    // chamado pelo Checkpoint
     public void SaveCheckpoint(Vector3 pos, Quaternion rot)
     {
         CheckpointData.hasCheckpoint = true;
@@ -587,7 +596,7 @@ public class Player : MonoBehaviour
         CheckpointData.knifeUnlocked = knifeUnlocked;
         CheckpointData.hasDynamite = hasdynamite;
         CheckpointData.collectables = collectabelsOwend;
-        CheckpointData.minigamesDone = minigamesCompletos;   
+        CheckpointData.minigamesDone = minigamesCompletos;
 
         CheckpointData.Commit();
         Debug.Log("Checkpoint guardado");
@@ -607,7 +616,7 @@ public class Player : MonoBehaviour
         collectabelsOwend = CheckpointData.collectables;
         minigamesCompletos = CheckpointData.minigamesDone;
         if (BigDoorManager.Instance != null)
-        BigDoorManager.Instance.AtualizarPortas(minigamesCompletos, true);   
+            BigDoorManager.Instance.AtualizarPortas(minigamesCompletos, true);
 
         transform.SetPositionAndRotation(CheckpointData.position, CheckpointData.rotation);
 

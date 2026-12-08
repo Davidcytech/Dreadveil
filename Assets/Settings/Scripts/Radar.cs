@@ -10,7 +10,7 @@ public class Radar : MonoBehaviour
     public float radarRadius = 25f;
     public float highlightDuration = 4f;
     public float cooldown = 8f;
-    public float energyCost = 20f;
+    public float energyCost = 25f;
     private float nextUseTime;
     private bool active;
 

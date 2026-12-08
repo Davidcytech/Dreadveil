@@ -3,9 +3,9 @@ using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour
 {
-/* ===========================================
-Referências
-=============================================*/
+    /* ===========================================
+    Referências
+    =============================================*/
 
     private Animator anim;
     private Player playerScript;
@@ -14,34 +14,34 @@ Referências
     public Transform player;
 
 
-/* ===========================================
-Patrulha
-=============================================*/
+    /* ===========================================
+    Patrulha
+    =============================================*/
 
     public Transform[] patrolPoints;    // pontos para marcar rota do inimigo
     private int currentPoint = 0;       // ponto de destino atual
 
-/* ===========================================
-Visão e deteção
-=============================================*/
+    /* ===========================================
+    Visão e deteção
+    =============================================*/
     public float sightRange;            // distância máxima de visão
     public float angle = 90f;           // ângulo do cone de visão
     public float crochSight = 0.5f;     // multiplicador do alcance quando o player está agachado
     public LayerMask visionMask;        // layers que o raycast de visão pode atingir
     public bool playerInSightRange;     // se está a ver o player 
-    private bool wasPlayerInSightRange; 
+    private bool wasPlayerInSightRange;
 
-/* ===========================================
-Perseguição após perder de vista
-=============================================*/
+    /* ===========================================
+    Perseguição após perder de vista
+    =============================================*/
 
     public float loseSightTime = 5f;    // tempo a perseguir depois de perder o player
     private float lostSightTimer;       // temporizador de perda
     private Vector3 lastSeenPosition;   // última posição onde o player foi visto
 
-/* ===========================================
-Audição
-=============================================*/
+    /* ===========================================
+    Audição
+    =============================================*/
 
     public float searchTime = 4f;       // tempo a procurar quando chega ao local do som
     private bool investigating;         // está a ir investigar um som t/f
@@ -49,25 +49,28 @@ Audição
     private Vector3 soundPosition;      // local do som
     private float searchTimer;          // temporizador da procura
 
-    // Silêncio global: enquanto ativo, nenhum inimigo deste tipo ouve sons
+    // Silêncio global: enquanto ativo, nenhum inimigo (Enemy ou EnemyMelee) ouve sons
     private static float silenceEndTime;
+
+    // Usado também pelo EnemyMelee
+    public static bool IsSilenced => Time.time < silenceEndTime;
 
     public static void ActivateSilence(float duration)
     {
         silenceEndTime = Mathf.Max(silenceEndTime, Time.time + duration);
     }
 
-/* ===========================================
-Susto
-=============================================*/
+    /* ===========================================
+    Susto
+    =============================================*/
 
     public float scaredTime = 1.5f;     // tempo parado ao ver o player pela primeira vez
     private bool isScared;
     private float scaredTimer;
 
-/* ===========================================
-Ataque
-=============================================*/
+    /* ===========================================
+    Ataque
+    =============================================*/
 
     public float attackRange;           // distância a que para e dispara
     public bool playerInAttackRange;
@@ -75,17 +78,17 @@ Ataque
     public bool alreadyAttacked;        // true = em cooldown
     public GameObject projectile;       // prefab da bala
 
-/* ===========================================
-Inibição de energia
-=============================================*/
+    /* ===========================================
+    Inibição de energia
+    =============================================*/
 
     public bool inhibitsPlayerEnergy;
     public float inhibitionRadius = 8f;             // área onde o player é inibido
     private const float inhibitionRefresh = 0.25f;  // duração renovada a cada frame na área
 
-/* ===========================================
-Alerta em cadeia
-=============================================*/
+    /* ===========================================
+    Alerta em cadeia
+    =============================================*/
 
     public bool alertsOthers = true;    // avisa os outros inimigos?
     public float alertDelay = 2f;       // tempo a ver o player antes de avisar
@@ -96,7 +99,7 @@ Alerta em cadeia
     public float patrolSpeed = 2f;
     public float chaseSpeed = 5f;
     public float investigateSpeed = 3f;
-    
+
 
     private void Awake()
     {
@@ -188,15 +191,15 @@ Alerta em cadeia
         }
     }
 
-/* ===========================================
-Audição
-=============================================*/
+    /* ===========================================
+    Audição
+    =============================================*/
 
     // Chamado pelo alarme (ou por qualquer outro som)
     public void HearSound(Vector3 position)
     {
         if (Time.time < silenceEndTime)
-        return;
+            return;
         if (agent == null || !agent.enabled || !agent.isOnNavMesh) return;
         if (playerInSightRange) return;
 
@@ -253,9 +256,9 @@ Audição
         }
     }
 
-/* ===========================================
-Visão
-=============================================*/
+    /* ===========================================
+    Visão
+    =============================================*/
 
     private bool EnemyWallDetection()
     {
@@ -300,14 +303,14 @@ Visão
         return false;
     }
 
-/* ===========================================
-Patrulha e perseguição
-=============================================*/
+    /* ===========================================
+    Patrulha e perseguição
+    =============================================*/
 
     private void Patrolling()
     {
         agent.speed = patrolSpeed;
-         
+
         if (patrolPoints.Length == 0)
         {
             return;
@@ -332,18 +335,18 @@ Patrulha e perseguição
 
     }
 
-/* ===========================================
-Ataque
-=============================================*/
+    /* ===========================================
+    Ataque
+    =============================================*/
 
     private void AttackPlayer()
     {
         agent.SetDestination(transform.position); //para
-        
-            alertTimer = 0f;
-            alertSent = true;
 
-            AlertNearbyEnemies();
+        alertTimer = 0f;
+        alertSent = true;
+
+        AlertNearbyEnemies();
         // olha para o player
         Vector3 direction = player.position - transform.position;
         direction.y = 0f;
@@ -353,7 +356,7 @@ Ataque
             Quaternion targetRotation = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 10f);
         }
- 
+
         // dispara se não estiver em cooldown
         if (!alreadyAttacked)
         {
@@ -371,9 +374,9 @@ Ataque
         }
     }
 
-/* ===========================================
-Susto
-=============================================*/
+    /* ===========================================
+    Susto
+    =============================================*/
 
     private void StartScare()
     {
@@ -416,7 +419,7 @@ Susto
     private void EndScare()
     {
         isScared = false;
-        alreadyAttacked = false; 
+        alreadyAttacked = false;
         agent.isStopped = false;
 
         if (anim != null)
@@ -434,20 +437,21 @@ Susto
         alreadyAttacked = false;
     }
 
-/* ===========================================
-Alerta em cadeia
-=============================================*/
-    
-    
+    /* ===========================================
+    Alerta em cadeia
+    =============================================*/
+
+
     // Depois de alertDelay segundos a ver o player, avisa os outros
     private void HandleAlert()
     {
         if (!alertsOthers) return;
 
         // perdeu o player reinicia
-        if (!playerInSightRange){
+        if (!playerInSightRange)
+        {
             alertTimer = 0f;
-            alertSent = false;  
+            alertSent = false;
             return;
         }
 
@@ -485,4 +489,3 @@ Alerta em cadeia
 
 
 }
-

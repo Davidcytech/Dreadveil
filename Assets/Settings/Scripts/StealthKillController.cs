@@ -42,6 +42,11 @@ public class StealthKillController : MonoBehaviour
     [Tooltip("Raio em que outros inimigos ouvem cada chuto")]
     [SerializeField] private float soundHearingRadius = 15f;
 
+    [Header("Silenciar Ambiente")]
+    [Tooltip("Silencia todos os outros AudioSources durante os takedowns")]
+    [SerializeField] private bool muteOtherSoundsDuringTakedown = true;
+    [SerializeField] private float rescanInterval = 0.25f;
+
     [Header("Enemy Detection")]
     [SerializeField] private LayerMask enemyLayer;
 
@@ -54,6 +59,11 @@ public class StealthKillController : MonoBehaviour
     private MonoBehaviour invectorController;
     private CharacterController characterController;
     private Rigidbody rb;
+
+    // isolamento de som
+    private readonly Dictionary<AudioSource, bool> originalMuteStates = new Dictionary<AudioSource, bool>();
+    private int isolationCount = 0;
+    private float rescanTimer = 0f;
 
     private void Awake()
     {
@@ -74,6 +84,17 @@ public class StealthKillController : MonoBehaviour
 
     private void Update()
     {
+        // re-scan para apanhar sons criados durante o takedown
+        if (isolationCount > 0)
+        {
+            rescanTimer -= Time.deltaTime;
+            if (rescanTimer <= 0f)
+            {
+                rescanTimer = rescanInterval;
+                MuteOtherSources();
+            }
+        }
+
         if (isDoingTakedown)
         {
             currentPrompt = PromptType.None;
@@ -100,6 +121,10 @@ public class StealthKillController : MonoBehaviour
     {
         if (PromptManager.Instance != null)
             PromptManager.Instance.Hide(this);
+
+        // garante que nada fica mudo para sempre
+        isolationCount = 0;
+        RestoreSources();
     }
 
     // ---------------- PROMPT ----------------
@@ -276,6 +301,7 @@ public class StealthKillController : MonoBehaviour
             yield break;
         }
 
+        BeginSoundIsolation();
         target.StartTakedown();
         LockPlayer();
 
@@ -314,6 +340,7 @@ public class StealthKillController : MonoBehaviour
         playerAnimator.applyRootMotion = oldRootMotion;
 
         UnlockPlayer();
+        EndSoundIsolation();
         isDoingTakedown = false;
     }
 
@@ -322,6 +349,8 @@ public class StealthKillController : MonoBehaviour
     private IEnumerator PerformBossTakedown(Boss boss, Transform point, Transform endPoint)
     {
         isDoingTakedown = true;
+
+        BeginSoundIsolation();
 
         boss.StartStealthHit(bossReactDelay);
 
@@ -343,7 +372,55 @@ public class StealthKillController : MonoBehaviour
             transform.SetPositionAndRotation(endPoint.position, endPoint.rotation);
 
         UnlockPlayer();
+        EndSoundIsolation();
         isDoingTakedown = false;
+    }
+
+    // ---------------- ISOLAMENTO DE SOM ----------------
+
+    private void BeginSoundIsolation()
+    {
+        if (!muteOtherSoundsDuringTakedown) return;
+
+        isolationCount++;
+        if (isolationCount == 1)
+            MuteOtherSources();
+    }
+
+    private void EndSoundIsolation()
+    {
+        if (!muteOtherSoundsDuringTakedown) return;
+
+        isolationCount = Mathf.Max(0, isolationCount - 1);
+        if (isolationCount == 0)
+            RestoreSources();
+    }
+
+    private void MuteOtherSources()
+    {
+        AudioSource[] all = FindObjectsByType<AudioSource>(FindObjectsSortMode.None);
+
+        foreach (AudioSource src in all)
+        {
+            if (src == null || src == audioSource)
+                continue;
+
+            // só guarda o estado original uma vez
+            if (!originalMuteStates.ContainsKey(src))
+                originalMuteStates[src] = src.mute;
+
+            src.mute = true;
+        }
+    }
+
+    private void RestoreSources()
+    {
+        foreach (var pair in originalMuteStates)
+        {
+            if (pair.Key != null)
+                pair.Key.mute = pair.Value;
+        }
+        originalMuteStates.Clear();
     }
 
     // ---------------- SOM / RUÍDO ----------------
@@ -356,6 +433,9 @@ public class StealthKillController : MonoBehaviour
             yield break;
         }
 
+        // isolamento próprio: cobre o segundo chuto, que cai depois da animação
+        BeginSoundIsolation();
+
         yield return new WaitForSeconds(firstKickDelay);
         audioSource.PlayOneShot(kickSound, kickVolume);
         if (makesNoise) AlertNearbyEnemies(victim);
@@ -363,6 +443,11 @@ public class StealthKillController : MonoBehaviour
         yield return new WaitForSeconds(delayBetweenKicks);
         audioSource.PlayOneShot(kickSound, kickVolume);
         if (makesNoise) AlertNearbyEnemies(victim);
+
+        // espera o som acabar de tocar antes de restaurar o resto
+        yield return new WaitForSeconds(kickSound.length);
+
+        EndSoundIsolation();
     }
 
     private void AlertNearbyEnemies(StealthKillTarget victim)
@@ -370,21 +455,29 @@ public class StealthKillController : MonoBehaviour
         Collider[] hits = Physics.OverlapSphere(transform.position, soundHearingRadius, enemyLayer);
 
         HashSet<Enemy> alerted = new HashSet<Enemy>();
+        HashSet<EnemyMelee> alertedMelee = new HashSet<EnemyMelee>();
 
         foreach (Collider col in hits)
         {
+            // Inimigos à distância
             Enemy enemy = col.GetComponentInParent<Enemy>();
 
-            if (enemy == null || !enemy.enabled)
-                continue;
+            if (enemy != null && enemy.enabled &&
+                !(victim != null && enemy.gameObject == victim.gameObject) &&
+                alerted.Add(enemy))
+            {
+                enemy.HearSound(transform.position);
+            }
 
-            if (victim != null && enemy.gameObject == victim.gameObject)
-                continue;
+            // Inimigos melee
+            EnemyMelee melee = col.GetComponentInParent<EnemyMelee>();
 
-            if (!alerted.Add(enemy))
-                continue;
-
-            enemy.HearSound(transform.position);
+            if (melee != null && melee.enabled &&
+                !(victim != null && melee.gameObject == victim.gameObject) &&
+                alertedMelee.Add(melee))
+            {
+                melee.HearSound(transform.position);
+            }
         }
     }
 
