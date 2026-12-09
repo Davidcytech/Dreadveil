@@ -1,5 +1,7 @@
+
 using System.Collections;
 using UnityEngine;
+using UnityEngine.VFX;
 
 [RequireComponent(typeof(AudioSource))]
 public class MinaProximidade : MonoBehaviour
@@ -9,14 +11,17 @@ public class MinaProximidade : MonoBehaviour
     public float fuseTime = 0.5f;
     public float damage = 10000f;
 
+    [Header("Efeito Visual")]
+    [SerializeField] private GameObject explosionVfxPrefab;
+    [SerializeField] private float explosionVfxLifetime = 5f;
+
     [Header("Som")]
     public AudioClip beepClip;
     public float beepInterval = 3f;
-    public float hearRadius = 5f;       // a partir daqui comeca a ouvir-se
+    public float hearRadius = 5f;
     [Range(0f, 1f)]
-    public float maxVolume = 1f;        // volume quando o player esta mesmo em cima
+    public float maxVolume = 1f;
     public AnimationCurve volumeCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
-    // eixo X: 0 = longe (hearRadius), 1 = perto (na mina) | eixo Y: volume (0 a 1)
 
     private bool triggered;
     private AudioSource audioSource;
@@ -25,7 +30,7 @@ public class MinaProximidade : MonoBehaviour
     {
         audioSource = GetComponent<AudioSource>();
         audioSource.playOnAwake = false;
-        audioSource.spatialBlend = 0f;  // 2D: o volume e controlado so pelo codigo
+        audioSource.spatialBlend = 0f;
     }
 
     private void Start()
@@ -52,48 +57,90 @@ public class MinaProximidade : MonoBehaviour
         {
             float distance = GetPlayerDistance(hearRadius);
 
-            // distance < 0 significa que o player nao esta no raio
             if (beepClip != null && distance >= 0f)
             {
-                // 0 = no limite do raio, 1 = em cima da mina
                 float closeness = 1f - Mathf.Clamp01(distance / hearRadius);
                 float volume = volumeCurve.Evaluate(closeness) * maxVolume;
 
                 audioSource.PlayOneShot(beepClip, volume);
             }
+
             yield return new WaitForSeconds(beepInterval);
         }
     }
 
-    // devolve a distancia ao player se ele estiver dentro do raio, ou -1 se nao estiver
     private float GetPlayerDistance(float radius)
     {
         Collider[] hits = Physics.OverlapSphere(transform.position, radius);
+
         foreach (Collider col in hits)
         {
             Player p = col.GetComponentInParent<Player>();
+
             if (p != null)
             {
                 return Vector3.Distance(transform.position, p.transform.position);
             }
         }
+
         return -1f;
     }
 
     private IEnumerator Explosion()
     {
         triggered = true;
+
         yield return new WaitForSeconds(fuseTime);
 
-        Collider[] hits = Physics.OverlapSphere(transform.position, explosionRadius);
+        // 1. Criar o efeito visual na posição da mina.
+        if (explosionVfxPrefab != null)
+        {
+            GameObject explosionInstance = Instantiate(
+                explosionVfxPrefab,
+                transform.position,
+                Quaternion.identity
+            );
+
+            // 2. Iniciar a animação do VFX Graph.
+            VisualEffect visualEffect =
+                explosionInstance.GetComponentInChildren<VisualEffect>();
+
+            if (visualEffect != null)
+            {
+                visualEffect.SendEvent("OnPlay");
+            }
+            else
+            {
+                Debug.LogError(
+                    "O Prefab Explosion não contém um componente VisualEffect."
+                );
+            }
+
+            // 3. Destruir o efeito depois de terminar.
+            Destroy(explosionInstance, explosionVfxLifetime);
+        }
+        else
+        {
+            Debug.LogWarning("Explosion VFX Prefab não foi atribuído!");
+        }
+
+        // 4. Aplicar dano ao jogador.
+        Collider[] hits = Physics.OverlapSphere(
+            transform.position,
+            explosionRadius
+        );
+
         foreach (Collider col in hits)
         {
             Player p = col.GetComponentInParent<Player>();
+
             if (p != null)
             {
                 p.TakeDamage(damage);
             }
         }
+
+        // 5. Destruir a mina.
         Destroy(gameObject);
     }
 
