@@ -707,6 +707,8 @@ MonoBehaviour:
   videoPlayer: {fileID: 1318039551}
   transitionAnimator: {fileID: 1785375373}
   transitionTime: 1
+  allowSkip: 1
+  skipKey: 13
 --- !u!1 &1784724881
 GameObject:
   m_ObjectHideFlags: 0

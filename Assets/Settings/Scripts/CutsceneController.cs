@@ -8,6 +8,8 @@ public class CutsceneController : MonoBehaviour
     [SerializeField] private VideoPlayer videoPlayer;
     [SerializeField] private Animator transitionAnimator;
     [SerializeField] private float transitionTime = 1f;
+    [SerializeField] private bool allowSkip = true;
+    [SerializeField] private KeyCode skipKey = KeyCode.Escape;
 
     private bool isLoading;
 
@@ -25,7 +27,7 @@ public class CutsceneController : MonoBehaviour
     private void Update()
     {
         // Opcional: saltar a cutscene
-        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape))
+        if (allowSkip && Input.GetKeyDown(skipKey))
         {
             LoadNextScene();
         }
