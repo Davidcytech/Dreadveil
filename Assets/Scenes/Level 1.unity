@@ -2758,10 +2758,13 @@ MonoBehaviour:
   stealthAnimationDuration: 6
   bossPlayerStateName: BossTakedown
   bossReactDelay: 1
-  kickSound: {fileID: 0}
+  kickSound: {fileID: 8300000, guid: c3ca9fa74d16e5d48a37f3c938828f16, type: 3}
   kickVolume: 1
-  firstKickDelay: 1.5
-  delayBetweenKicks: 2
+  firstKickDelay: 1
+  delayBetweenKicks: 1.8
+  stealthSound: {fileID: 8300000, guid: af4675593aa76294eb023c5d0a720735, type: 3}
+  stealthVolume: 1
+  stealthSoundDelay: 0.3
   soundHearingRadius: 15
   muteOtherSoundsDuringTakedown: 1
   rescanInterval: 0.25

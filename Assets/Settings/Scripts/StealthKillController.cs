@@ -38,6 +38,12 @@ public class StealthKillController : MonoBehaviour
     [Tooltip("Segundos entre o primeiro e o segundo chuto")]
     [SerializeField] private float delayBetweenKicks = 2f;
 
+    [Header("Stealth Sound (silencioso, não alerta)")]
+    [SerializeField] private AudioClip stealthSound;
+    [Range(0f, 1f)][SerializeField] private float stealthVolume = 1f;
+    [Tooltip("Segundos desde o início da animação até o som tocar")]
+    [SerializeField] private float stealthSoundDelay = 0.3f;
+
     [Header("Noise (só no Brutal)")]
     [Tooltip("Raio em que outros inimigos ouvem cada chuto")]
     [SerializeField] private float soundHearingRadius = 15f;
@@ -57,6 +63,7 @@ public class StealthKillController : MonoBehaviour
 
     private MonoBehaviour invectorInput;
     private MonoBehaviour invectorController;
+    private MonoBehaviour footStep;
     private CharacterController characterController;
     private Rigidbody rb;
 
@@ -77,6 +84,16 @@ public class StealthKillController : MonoBehaviour
         invectorController = GetComponent("vBasicController") as MonoBehaviour;
         if (invectorController == null)
             invectorController = GetComponent("vThirdPersonMotor") as MonoBehaviour;
+
+        // componente dos passos (Invector: vFootStep), pode estar num filho
+        foreach (MonoBehaviour mb in GetComponentsInChildren<MonoBehaviour>(true))
+        {
+            if (mb != null && mb.GetType().Name == "vFootStep")
+            {
+                footStep = mb;
+                break;
+            }
+        }
 
         characterController = GetComponent<CharacterController>();
         rb = GetComponent<Rigidbody>();
@@ -125,6 +142,9 @@ public class StealthKillController : MonoBehaviour
         // garante que nada fica mudo para sempre
         isolationCount = 0;
         RestoreSources();
+
+        // garante que os passos não ficam desligados para sempre
+        if (footStep != null) footStep.enabled = true;
     }
 
     // ---------------- PROMPT ----------------
@@ -236,6 +256,9 @@ public class StealthKillController : MonoBehaviour
         if (invectorController != null) invectorController.enabled = false;
         if (characterController != null) characterController.enabled = false;
 
+        // para os passos durante o takedown
+        if (footStep != null) footStep.enabled = false;
+
         if (rb != null)
         {
             rb.linearVelocity = Vector3.zero;      // Unity 6; em versões antigas: rb.velocity
@@ -260,6 +283,8 @@ public class StealthKillController : MonoBehaviour
         if (invectorInput != null) invectorInput.enabled = true;
         if (invectorController != null) invectorController.enabled = true;
         if (characterController != null) characterController.enabled = true;
+
+        if (footStep != null) footStep.enabled = true;
     }
 
     private IEnumerator WaitForPlayerStateEnd(string stateName)
@@ -313,7 +338,11 @@ public class StealthKillController : MonoBehaviour
 
         playerAnimator.Play(playerStateName, 0, 0f);
 
-        StartCoroutine(PlayKickSounds(target, makesNoise));
+        // brutal -> chutos que alertam; furtivo -> som silencioso que não alerta
+        if (makesNoise)
+            StartCoroutine(PlayKickSounds(target, makesNoise));
+        else
+            StartCoroutine(PlayStealthSound());
 
         // mantém o player fixo no ponto durante toda a animação (rede de segurança)
         Vector3 lockedPos = target.TakedownPoint.position;
@@ -446,6 +475,27 @@ public class StealthKillController : MonoBehaviour
 
         // espera o som acabar de tocar antes de restaurar o resto
         yield return new WaitForSeconds(kickSound.length);
+
+        EndSoundIsolation();
+    }
+
+    // Som do abate furtivo: toca no audioSource do player e NÃO alerta ninguém
+    private IEnumerator PlayStealthSound()
+    {
+        if (stealthSound == null || audioSource == null)
+        {
+            Debug.LogWarning("Falta o stealthSound ou o AudioSource no Player!");
+            yield break;
+        }
+
+        // mantém o ambiente silenciado enquanto o som toca
+        BeginSoundIsolation();
+
+        yield return new WaitForSeconds(stealthSoundDelay);
+        audioSource.PlayOneShot(stealthSound, stealthVolume);
+
+        // espera o som acabar antes de restaurar o resto
+        yield return new WaitForSeconds(stealthSound.length);
 
         EndSoundIsolation();
     }
