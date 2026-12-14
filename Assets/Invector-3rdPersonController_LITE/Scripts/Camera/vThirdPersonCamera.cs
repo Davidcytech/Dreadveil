@@ -28,6 +28,13 @@ public class vThirdPersonCamera : MonoBehaviour
     public float swapShoulderSpeed = 8f;
     public bool startOnRightShoulder = true;
 
+    [Header("Teleport")]
+    [Tooltip("Pausa antes da câmara começar a seguir o player")]
+    public float teleportCameraDelay = 0.15f;
+    [Tooltip("Quanto maior, mais lenta a câmara chega ao player")]
+    public float teleportCameraSmoothTime = 0.35f;
+    public float teleportCameraMaxSpeed = 60f;
+
     private float targetRightOffset;
 
     #endregion
@@ -64,6 +71,13 @@ public class vThirdPersonCamera : MonoBehaviour
     private float cullingHeight = 0.2f;
     private float cullingMinDist = 0.1f;
 
+    // teleport lag (offset que se dissolve com o tempo)
+    private Vector3 lagOffset;
+    private Vector3 lagVelocity;
+    private Vector3 lastFocusPos;
+    private bool pendingLag;
+    private float lagHoldTimer;
+
     #endregion
 
     void Start()
@@ -88,6 +102,11 @@ public class vThirdPersonCamera : MonoBehaviour
         currentTarget = target;
         currentTargetPos = new Vector3(currentTarget.position.x, currentTarget.position.y + offSetPlayerPivot, currentTarget.position.z);
 
+        lagOffset = Vector3.zero;
+        lagVelocity = Vector3.zero;
+        lastFocusPos = currentTargetPos;
+        pendingLag = false;
+
         targetLookAt = new GameObject("targetLookAt").transform;
         targetLookAt.position = currentTarget.position;
         targetLookAt.hideFlags = HideFlags.HideInHierarchy;
@@ -108,6 +127,15 @@ public class vThirdPersonCamera : MonoBehaviour
         if (target == null || targetLookAt == null) return;
 
         CameraMovement();
+    }
+
+    /// <summary>
+    /// Chamado pelo Teleport ANTES de mover o player.
+    /// A câmara fica no sítio antigo e depois desliza até ao player.
+    /// </summary>
+    public void BeginTeleportLag()
+    {
+        pendingLag = true;
     }
 
     /// <summary>
@@ -177,7 +205,38 @@ public class vThirdPersonCamera : MonoBehaviour
 
         camDir = camDir.normalized;
 
-        var targetPos = new Vector3(currentTarget.position.x, currentTarget.position.y + offSetPlayerPivot, currentTarget.position.z);
+        Vector3 rawTargetPos = new Vector3(currentTarget.position.x, currentTarget.position.y + offSetPlayerPivot, currentTarget.position.z);
+
+        // o player acabou de se teleportar: guarda a distância entre onde a câmara estava e onde o player está agora
+        if (pendingLag)
+        {
+            lagOffset = lastFocusPos - rawTargetPos;
+            lagVelocity = Vector3.zero;
+            lagHoldTimer = teleportCameraDelay;
+            pendingLag = false;
+        }
+
+        if (lagOffset.sqrMagnitude > 0f)
+        {
+            if (lagHoldTimer > 0f)
+            {
+                lagHoldTimer -= Time.deltaTime;
+            }
+            else
+            {
+                // o offset vai para zero; o seguimento normal do player não é afetado
+                lagOffset = Vector3.SmoothDamp(
+                    lagOffset, Vector3.zero, ref lagVelocity,
+                    teleportCameraSmoothTime, teleportCameraMaxSpeed);
+
+                if (lagOffset.sqrMagnitude < 0.0004f)
+                    lagOffset = Vector3.zero;
+            }
+        }
+
+        var targetPos = rawTargetPos + lagOffset;
+        lastFocusPos = targetPos;
+
         currentTargetPos = targetPos;
         desired_cPos = targetPos + new Vector3(0, height, 0);
         current_cPos = currentTargetPos + new Vector3(0, currentHeight, 0);

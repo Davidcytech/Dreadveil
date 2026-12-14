@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Teleport : MonoBehaviour
@@ -11,8 +12,15 @@ public class Teleport : MonoBehaviour
     [SerializeField] private float spinSpeed = 45f;
     [SerializeField] private float energyCost = 50f;
 
+    [Header("Efeito Nightcrawler")]
+    [SerializeField] private GameObject puffPrefab;      // sistema de partículas do fumo
+    [SerializeField] private AudioClip bamfSound;
+    [SerializeField] private float hiddenTime = 0.12f;   // tempo invisível entre as duas nuvens
+    [SerializeField] private Renderer[] hideRenderers;   // se vazio, apanha todos os filhos
+
     private Rigidbody rb;
     private Collider ownCollider;
+    private vThirdPersonCamera tpCamera;
     private bool isAiming;
     private bool hasTarget;
     private Vector3 currentTarget;
@@ -33,6 +41,9 @@ public class Teleport : MonoBehaviour
 
         if (playerStats == null)
             playerStats = GetComponentInChildren<Player>();
+
+        if (hideRenderers == null || hideRenderers.Length == 0)
+            hideRenderers = GetComponentsInChildren<Renderer>();
 
         CreateIndicator();
     }
@@ -257,6 +268,28 @@ public class Teleport : MonoBehaviour
         if (playerStats == null || !playerStats.TryUseEnergy(energyCost))
             return;
 
+        // a câmara do Invector é criada em runtime, por isso procura-se só agora
+        if (tpCamera == null)
+        {
+#if UNITY_6000_0_OR_NEWER
+            tpCamera = FindFirstObjectByType<vThirdPersonCamera>();
+#else
+            tpCamera = FindObjectOfType<vThirdPersonCamera>();
+#endif
+        }
+
+        if (tpCamera != null)
+            tpCamera.BeginTeleportLag();
+        else
+            Debug.LogWarning("Teleport: vThirdPersonCamera não encontrada na cena!");
+
+        // calcular antes de mexer na posição
+        Vector3 centerOffset = ownCollider.bounds.center - transform.position;
+        Vector3 oldCenter = ownCollider.bounds.center;
+        Vector3 newCenter = position + centerOffset;
+
+        SpawnPuff(oldCenter);               // fumo na origem
+
         if (rb != null)
         {
             rb.position = position;
@@ -271,5 +304,35 @@ public class Teleport : MonoBehaviour
         }
 
         transform.position = position;
+
+        SpawnPuff(newCenter);               // fumo no destino
+
+        StopAllCoroutines();
+        StartCoroutine(VanishRoutine());
+    }
+
+    private IEnumerator VanishRoutine()
+    {
+        SetRenderers(false);
+        yield return new WaitForSeconds(hiddenTime);
+        SetRenderers(true);
+    }
+
+    private void SetRenderers(bool visible)
+    {
+        foreach (Renderer r in hideRenderers)
+            if (r != null) r.enabled = visible;
+    }
+
+    private void SpawnPuff(Vector3 pos)
+    {
+        if (puffPrefab != null)
+        {
+            GameObject fx = Instantiate(puffPrefab, pos, Quaternion.identity);
+            Destroy(fx, 3f);
+        }
+
+        if (bamfSound != null)
+            AudioSource.PlayClipAtPoint(bamfSound, pos);
     }
 }
