@@ -57,6 +57,27 @@ Referências
     public float attackCooldown = 1f;       // tempo entre pontapés
     private float nextAttackTime;           // momento em que pode voltar a atacar
 
+    /* ===========================================
+    Som de passos
+    =============================================*/
+
+    [Header("Som de passos")]
+    [Tooltip("Clip de passos (idealmente um loop de passos a andar)")]
+    public AudioClip footstepClip;
+    [Range(0f, 1f)] public float footstepVolume = 1f;
+    [Tooltip("Até esta distância o som está ao volume máximo")]
+    public float footstepMinDistance = 1.5f;
+    [Tooltip("A partir desta distância o som deixa de se ouvir")]
+    public float footstepMaxDistance = 15f;
+    [Tooltip("Velocidade dos passos a patrulhar/investigar (1 = normal)")]
+    public float walkFootstepPitch = 1f;
+    [Tooltip("Velocidade dos passos a perseguir o player")]
+    public float chaseFootstepPitch = 1.5f;
+    [Tooltip("Com que rapidez a velocidade dos passos muda")]
+    public float footstepPitchSmoothing = 8f;
+
+    private AudioSource footstepSource;
+
 
     private void Awake()
     {
@@ -68,17 +89,31 @@ Referências
         agent = GetComponent<NavMeshAgent>();
         anim = GetComponent<Animator>();
         agent.speed = patrolSpeed;
+
+        SetupFootstepAudio();
+    }
+
+    private void OnDisable()
+    {
+        StopFootsteps();
     }
 
     private void Update()
     {
         // Agent inativo ou fora do NavMesh (ex.: inimigo abatido): não faz nada
         if (agent == null || !agent.enabled || !agent.isOnNavMesh)
+        {
+            StopFootsteps();
             return;
+        }
+
+        bool isMoving = agent.velocity.magnitude > 0.1f;
 
         // Animação de andar
         if (anim != null)
-            anim.SetBool("IsMoving", agent.velocity.magnitude > 0.1f);
+            anim.SetBool("IsMoving", isMoving);
+
+        UpdateFootsteps(isMoving);
 
         // Deteção
         playerInSightRange = CanSeePlayer();
@@ -112,6 +147,52 @@ Referências
             if (investigating) Investigate();
             else Patrol();
         }
+    }
+
+    /* ===========================================
+    Som de passos
+    =============================================*/
+
+    // AudioSource próprio (não mexe em nenhum que já exista no inimigo)
+    private void SetupFootstepAudio()
+    {
+        footstepSource = gameObject.AddComponent<AudioSource>();
+        footstepSource.clip = footstepClip;
+        footstepSource.loop = true;
+        footstepSource.playOnAwake = false;
+        footstepSource.volume = footstepVolume;
+        footstepSource.pitch = walkFootstepPitch;
+
+        // 3D: quanto mais perto o player está, mais alto se ouve
+        footstepSource.spatialBlend = 1f;
+        footstepSource.rolloffMode = AudioRolloffMode.Linear;
+        footstepSource.minDistance = footstepMinDistance;
+        footstepSource.maxDistance = footstepMaxDistance;
+    }
+
+    // Toca enquanto o inimigo anda, pára quando fica parado
+    private void UpdateFootsteps(bool isMoving)
+    {
+        if (footstepSource == null || footstepClip == null)
+            return;
+
+        if (isMoving && !footstepSource.isPlaying)
+            footstepSource.Play();
+        else if (!isMoving && footstepSource.isPlaying)
+            footstepSource.Stop();
+
+        // a perseguir -> passos mais rápidos
+        bool isChasing = agent.speed >= chaseSpeed - 0.01f;
+        float targetPitch = isChasing ? chaseFootstepPitch : walkFootstepPitch;
+
+        // transição suave em vez de saltar de um valor para o outro
+        footstepSource.pitch = Mathf.Lerp(footstepSource.pitch, targetPitch, Time.deltaTime * footstepPitchSmoothing);
+    }
+
+    private void StopFootsteps()
+    {
+        if (footstepSource != null && footstepSource.isPlaying)
+            footstepSource.Stop();
     }
 
     /* ===========================================

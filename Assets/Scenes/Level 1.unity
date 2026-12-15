@@ -4608,6 +4608,13 @@ MonoBehaviour:
   patrolSpeed: 1.2
   chaseSpeed: 3
   investigateSpeed: 2.1
+  footstepClip: {fileID: 8300000, guid: aa231d9be7c38f148b0bfe337d87360e, type: 3}
+  footstepVolume: 1
+  footstepMinDistance: 1.5
+  footstepMaxDistance: 15
+  walkFootstepPitch: 1
+  chaseFootstepPitch: 1.5
+  footstepPitchSmoothing: 8
 --- !u!195 &236901496
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -6678,6 +6685,13 @@ MonoBehaviour:
   patrolSpeed: 1.2
   chaseSpeed: 3
   investigateSpeed: 2.1
+  footstepClip: {fileID: 8300000, guid: aa231d9be7c38f148b0bfe337d87360e, type: 3}
+  footstepVolume: 1
+  footstepMinDistance: 1.5
+  footstepMaxDistance: 15
+  walkFootstepPitch: 1
+  chaseFootstepPitch: 1.5
+  footstepPitchSmoothing: 8
 --- !u!4 &394389618 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4f01236286a65c94abee2cf80f262555, type: 3}
@@ -13061,6 +13075,13 @@ MonoBehaviour:
   patrolSpeed: 1.2
   chaseSpeed: 3
   investigateSpeed: 2.1
+  footstepClip: {fileID: 8300000, guid: aa231d9be7c38f148b0bfe337d87360e, type: 3}
+  footstepVolume: 1
+  footstepMinDistance: 1.5
+  footstepMaxDistance: 15
+  walkFootstepPitch: 1
+  chaseFootstepPitch: 1.5
+  footstepPitchSmoothing: 8
 --- !u!195 &797643165
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -17021,6 +17042,13 @@ MonoBehaviour:
   patrolSpeed: 1.2
   chaseSpeed: 3
   investigateSpeed: 2.1
+  footstepClip: {fileID: 8300000, guid: aa231d9be7c38f148b0bfe337d87360e, type: 3}
+  footstepVolume: 1
+  footstepMinDistance: 1.5
+  footstepMaxDistance: 15
+  walkFootstepPitch: 1
+  chaseFootstepPitch: 1.5
+  footstepPitchSmoothing: 8
 --- !u!195 &938012547
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -27163,6 +27191,13 @@ MonoBehaviour:
   patrolSpeed: 1.2
   chaseSpeed: 3
   investigateSpeed: 2.1
+  footstepClip: {fileID: 8300000, guid: aa231d9be7c38f148b0bfe337d87360e, type: 3}
+  footstepVolume: 1
+  footstepMinDistance: 1.5
+  footstepMaxDistance: 15
+  walkFootstepPitch: 1
+  chaseFootstepPitch: 1.5
+  footstepPitchSmoothing: 8
 --- !u!195 &1341755014
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -30151,6 +30186,13 @@ MonoBehaviour:
   patrolSpeed: 1.2
   chaseSpeed: 3
   investigateSpeed: 2.1
+  footstepClip: {fileID: 8300000, guid: aa231d9be7c38f148b0bfe337d87360e, type: 3}
+  footstepVolume: 1
+  footstepMinDistance: 1.5
+  footstepMaxDistance: 15
+  walkFootstepPitch: 1
+  chaseFootstepPitch: 1.5
+  footstepPitchSmoothing: 8
 --- !u!195 &1473810306
 NavMeshAgent:
   m_ObjectHideFlags: 0

@@ -27,8 +27,8 @@ public class Boss : MonoBehaviour
     public float angle = 130f;
     public float crouchSight = 0.5f;
     public LayerMask visionMask;
-    public float eyeHeight = 1.5f;                 
-    private Collider playerCollider;               
+    public float eyeHeight = 1.5f;
+    private Collider playerCollider;
 
     // Obstáculos na ronda 
     public LayerMask obstacleMask;                 // escolhe só a layer "Obstaculo"
@@ -48,6 +48,19 @@ public class Boss : MonoBehaviour
     public float backstabAngle = 60f;
     public float backstabCooldown = 1.5f;
     public int backstabsTaken;
+
+    // Grito (depois de levar um golpe furtivo)
+    [Header("Grito")]
+    [Tooltip("Som do grito que dá depois de levar um golpe furtivo")]
+    public AudioClip roarClip;
+    [Range(0f, 1f)] public float roarVolume = 1f;
+    [Tooltip("Até esta distância o grito está ao volume máximo")]
+    public float roarMinDistance = 5f;
+    [Tooltip("A partir desta distância o grito deixa de se ouvir")]
+    public float roarMaxDistance = 40f;
+    [Tooltip("Segundos de atraso desde o início do Roar até o som tocar")]
+    public float roarSoundDelay = 0f;
+    private AudioSource roarSource;
 
     public bool playerInSightRange;
     public float blindTime = 5f;               // tempo em que não vê o player depois do ataque
@@ -84,6 +97,8 @@ public class Boss : MonoBehaviour
             crouch = p.GetComponent<vCrouchController>();
             playerCollider = p.GetComponentInChildren<Collider>();   // para uma melhor visao do player
         }
+
+        SetupRoarAudio();
     }
 
     private void Start()
@@ -105,7 +120,7 @@ public class Boss : MonoBehaviour
             return;
 
         if (blindTimer > 0f)
-        blindTimer -= Time.deltaTime;
+            blindTimer -= Time.deltaTime;
 
         playerInSightRange = blindTimer <= 0f && CanSeePlayer();
 
@@ -158,7 +173,7 @@ public class Boss : MonoBehaviour
         else if (lostSightTimer > 0f)
         {
             lostSightTimer -= Time.deltaTime;
-            ChaseLastSeen();                          
+            ChaseLastSeen();
         }
         else
         {
@@ -194,6 +209,36 @@ public class Boss : MonoBehaviour
 
         anim.ResetTrigger("Attack");
         anim.SetTrigger("Attack");
+    }
+
+    // ---------------- SOM DO GRITO ----------------
+
+    // AudioSource próprio (não mexe em nenhum que já exista no boss)
+    private void SetupRoarAudio()
+    {
+        roarSource = gameObject.AddComponent<AudioSource>();
+        roarSource.playOnAwake = false;
+        roarSource.loop = false;
+
+        // 3D: quanto mais perto o player está, mais alto se ouve
+        roarSource.spatialBlend = 1f;
+        roarSource.rolloffMode = AudioRolloffMode.Linear;
+        roarSource.minDistance = roarMinDistance;
+        roarSource.maxDistance = roarMaxDistance;
+    }
+
+    private IEnumerator PlayRoarSound()
+    {
+        if (roarSource == null || roarClip == null)
+            yield break;
+
+        if (roarSoundDelay > 0f)
+            yield return new WaitForSeconds(roarSoundDelay);
+
+        if (state == State.Dead)
+            yield break;
+
+        roarSource.PlayOneShot(roarClip, roarVolume);
     }
 
     // ---------------- COOLDOWN ----------------
@@ -310,7 +355,7 @@ public class Boss : MonoBehaviour
 
         Vector3 origin = transform.position + Vector3.up * 0.9f;
 
-        return Physics.SphereCast(origin, obstacleCheckRadius, dir.normalized,out RaycastHit hit, obstacleCheckDistance, obstacleMask, QueryTriggerInteraction.Ignore) && !hit.transform.IsChildOf(transform);
+        return Physics.SphereCast(origin, obstacleCheckRadius, dir.normalized, out RaycastHit hit, obstacleCheckDistance, obstacleMask, QueryTriggerInteraction.Ignore) && !hit.transform.IsChildOf(transform);
     }
 
     private bool PickRandomPoint()
@@ -440,6 +485,10 @@ public class Boss : MonoBehaviour
         {
             anim.Play("BossTaker", 0, 0f);
             yield return StartCoroutine(WaitForStateEnd("BossTaker"));
+
+            // começa o Roar: toca o grito
+            StartCoroutine(PlayRoarSound());
+
             yield return StartCoroutine(WaitForStateEnd("Roar"));
         }
 
