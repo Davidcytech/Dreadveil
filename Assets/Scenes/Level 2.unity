@@ -15535,6 +15535,21 @@ MonoBehaviour:
   slamWindup: 1.8
   slamDamage: 100
   jumpDodgeHeight: 0.8
+  spikeRoarClip: {fileID: 8300000, guid: 9088b1e4a005ec34c92b9f7d2d399cf8, type: 3}
+  spikeRoarVolume: 0.663
+  spikeLandClip: {fileID: 8300000, guid: b4d9092e1196a524b9ceb82e5dafcfeb, type: 3}
+  spikeLandVolume: 1
+  spikeLandSoundDelay: 0.75
+  spikeRumbleClip: {fileID: 8300000, guid: 61fc68b4e0861cf4280a6d5c5b56944d, type: 3}
+  spikeRumbleVolume: 1
+  spikeSpawnClip: {fileID: 8300000, guid: d8fd58131ed61c142901f186439c075a, type: 3}
+  spikeSpawnVolume: 0.719
+  slamStartClip: {fileID: 8300000, guid: 5f571f7e8b5bd9c48a7c94694a88dacf, type: 3}
+  slamStartVolume: 1
+  slamLandClip: {fileID: 8300000, guid: b4d9092e1196a524b9ceb82e5dafcfeb, type: 3}
+  slamLandVolume: 1
+  soundMinDistance: 5
+  soundMaxDistance: 40
 --- !u!114 &381551522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51904,7 +51919,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 821cc4fd7f76b3748b9c271409402f5c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 93.14
+      value: 93.71
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 821cc4fd7f76b3748b9c271409402f5c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -51912,7 +51927,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 821cc4fd7f76b3748b9c271409402f5c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.24
+      value: 4.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 821cc4fd7f76b3748b9c271409402f5c, type: 3}
       propertyPath: m_LocalRotation.w
