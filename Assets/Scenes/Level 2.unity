@@ -1313,9 +1313,10 @@ MonoBehaviour:
   spinSpeed: 45
   energyCost: 50
   puffPrefab: {fileID: 5059438107976189721, guid: e64f8c961195c7241a94b036d6f3bcc8, type: 3}
-  bamfSound: {fileID: 0}
-  hiddenTime: 0.11
+  bamfSound: {fileID: 8300000, guid: 1aa337bcf5e8ba8418db023ff96cd498, type: 3}
   hideRenderers: []
+  dissolveOutTime: 0.12
+  dissolveInTime: 0.3
 --- !u!136 &23863397
 CapsuleCollider:
   m_ObjectHideFlags: 0

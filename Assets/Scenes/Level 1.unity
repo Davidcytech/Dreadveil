@@ -2687,7 +2687,7 @@ Transform:
   m_GameObject: {fileID: 163998203}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.91, y: 1.331, z: -16.42}
+  m_LocalPosition: {x: -1.91, y: 0.085, z: -16.42}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2735,9 +2735,10 @@ MonoBehaviour:
   spinSpeed: 45
   energyCost: 50
   puffPrefab: {fileID: 5059438107976189721, guid: e64f8c961195c7241a94b036d6f3bcc8, type: 3}
-  bamfSound: {fileID: 0}
-  hiddenTime: 0.1
+  bamfSound: {fileID: 8300000, guid: 1aa337bcf5e8ba8418db023ff96cd498, type: 3}
   hideRenderers: []
+  dissolveOutTime: 0.12
+  dissolveInTime: 0.3
 --- !u!114 &163998212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4660,6 +4661,11 @@ CapsuleCollider:
   m_Height: 1.7444334
   m_Direction: 1
   m_Center: {x: -0.014105022, y: 0.8497493, z: 0}
+--- !u!95 &236901498 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 4f01236286a65c94abee2cf80f262555, type: 3}
+  m_PrefabInstance: {fileID: 236901490}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &236925894
 GameObject:
   m_ObjectHideFlags: 0
@@ -13127,6 +13133,11 @@ CapsuleCollider:
   m_Height: 1.7444334
   m_Direction: 1
   m_Center: {x: -0.014105022, y: 0.8497493, z: 0}
+--- !u!95 &797643167 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 4f01236286a65c94abee2cf80f262555, type: 3}
+  m_PrefabInstance: {fileID: 797643159}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &801344749
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17094,6 +17105,11 @@ CapsuleCollider:
   m_Height: 1.7444334
   m_Direction: 1
   m_Center: {x: -0.014105022, y: 0.8497493, z: 0}
+--- !u!95 &938012549 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 4f01236286a65c94abee2cf80f262555, type: 3}
+  m_PrefabInstance: {fileID: 938012541}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &942199399
 GameObject:
   m_ObjectHideFlags: 0
@@ -24619,6 +24635,11 @@ MonoBehaviour:
   - {fileID: 163998208}
   - {fileID: 394389622}
   - {fileID: 173800402}
+  - {fileID: 236901498}
+  - {fileID: 1473810308}
+  - {fileID: 797643167}
+  - {fileID: 1341755016}
+  - {fileID: 938012549}
   onCutsceneEnd:
     m_PersistentCalls:
       m_Calls: []
@@ -27243,6 +27264,11 @@ CapsuleCollider:
   m_Height: 1.7444334
   m_Direction: 1
   m_Center: {x: -0.014105022, y: 0.8497493, z: 0}
+--- !u!95 &1341755016 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 4f01236286a65c94abee2cf80f262555, type: 3}
+  m_PrefabInstance: {fileID: 1341755008}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1348795071
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30238,6 +30264,11 @@ CapsuleCollider:
   m_Height: 1.7444334
   m_Direction: 1
   m_Center: {x: -0.014105022, y: 0.8497493, z: 0}
+--- !u!95 &1473810308 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 4f01236286a65c94abee2cf80f262555, type: 3}
+  m_PrefabInstance: {fileID: 1473810300}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1479771676
 GameObject:
   m_ObjectHideFlags: 0
