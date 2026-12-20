@@ -20,6 +20,12 @@ public class CircuitTile : MonoBehaviour
     public Image image;
     public TileType type;
 
+    [Header("Sprites (um por tipo de peça)")]
+    [Tooltip("Desenhada na orientação base: liga Esquerda + Direita")]
+    public Sprite straightSprite;
+    [Tooltip("Desenhada na orientação base: liga Esquerda + Baixo")]
+    public Sprite cornerSprite;
+
     public int rotation;
 
     public Color poweredColor = new Color(0.2f, 1f, 0.4f);
@@ -57,6 +63,47 @@ public class CircuitTile : MonoBehaviour
             glow.effectDistance = new Vector2(5, 5);
             glow.enabled = false;
         }
+
+        // peças postas à mão também ficam com o sprite certo para o seu tipo
+        ApplySprite();
+    }
+
+    // Define o tipo e a rotação inicial da peça (usar na geração procedural).
+    // Também atualiza a rotação a que o ResetTile volta.
+    public void Setup(TileType newType, int newRotation)
+    {
+        if (image == null)
+            image = GetComponent<Image>();
+
+        type = newType;
+
+        rotation = NormalizeRotation(newRotation);
+        initialRotation = rotation;
+        initialSaved = true;
+
+        ApplySprite();
+        UpdateRotation();
+        SetPowered(false);
+    }
+
+    // Muda só o tipo (e o sprite correspondente), mantendo a rotação
+    public void SetType(TileType newType)
+    {
+        type = newType;
+        ApplySprite();
+    }
+
+    // Liga a imagem ao tipo da peça
+    private void ApplySprite()
+    {
+        if (image == null)
+            return;
+
+        Sprite sprite = type == TileType.Straight ? straightSprite : cornerSprite;
+
+        // se não houver sprite para este tipo, deixa a imagem como está
+        if (sprite != null)
+            image.sprite = sprite;
     }
 
     public void SetPuzzle(CircuitPuzzle circuitPuzzle)
@@ -79,7 +126,7 @@ public class CircuitTile : MonoBehaviour
         puzzle?.CheckPower();
     }
 
-    private int NormalizeRotation(int value)
+    private static int NormalizeRotation(int value)
     {
         return ((value % 360) + 360) % 360;
     }
@@ -95,13 +142,19 @@ public class CircuitTile : MonoBehaviour
 
     public bool[] GetConnections()
     {
+        return ComputeConnections(type, rotation);
+    }
+
+    // Ligacoes de uma peca de um dado tipo e rotacao (usado tambem pelo gerador do puzzle)
+    public static bool[] ComputeConnections(TileType tileType, int tileRotation)
+    {
         // Indices: 0 = Cima, 1 = Direita, 2 = Baixo, 3 = Esquerda
         bool[] connections = new bool[4];
 
         // Orientacao base (rotation = 0):
         //   Reta  -> Esquerda + Direita
         //   Curva -> Esquerda + Baixo
-        if (type == TileType.Straight)
+        if (tileType == TileType.Straight)
         {
             connections[3] = true;
             connections[1] = true;
@@ -115,7 +168,7 @@ public class CircuitTile : MonoBehaviour
         bool[] rotated = new bool[4];
 
         // Rotation em sentido horario, igual ao visual (Euler 0,0,-rotation).
-        int turns = (NormalizeRotation(rotation) / 90) % 4;
+        int turns = (NormalizeRotation(tileRotation) / 90) % 4;
 
         for (int i = 0; i < 4; i++)
         {

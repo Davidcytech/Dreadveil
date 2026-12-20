@@ -256,6 +256,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 9524561}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -2030,6 +2032,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 29028650}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -2435,6 +2439,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 29957427}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3517,6 +3523,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 71164062}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4993,6 +5001,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 103795182}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -5144,6 +5154,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 107129388}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -5502,6 +5514,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 118156743}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -6922,6 +6936,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 137639723}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -7217,6 +7233,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 140894863}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -7745,6 +7763,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 152903518}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -7896,6 +7916,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 153701682}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -8047,6 +8069,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 154258372}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -8566,6 +8590,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 166158651}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -8837,6 +8863,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 170090337}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -8988,6 +9016,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 175001669}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -9249,6 +9279,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 182221959}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -9400,6 +9432,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 182970902}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -9802,17 +9836,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b97305b441e73cf41ad8e7a9d3cfb389, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CircuitPuzzle
-  grid: {fileID: 186856961}
-  startPoint: {fileID: 1359218370}
-  endPoint: {fileID: 1308479418}
-  victoryPanel: {fileID: 0}
+  tilePrefab: {fileID: 0}
   columns: 7
   rows: 7
-  startTileNumber: 1
-  endTileNumber: 28
-  autoDetectDirections: 1
-  startDirection: 3
-  endDirection: 1
+  detectGridFromScene: 1
+  startRow: -1
+  endRow: -1
+  autoFitCellSize: 0
+  straightSprite: {fileID: 21300000, guid: e3fc4039e51d3026188eb9806ac39bcb, type: 3}
+  cornerSprite: {fileID: 21300000, guid: 25d31b25296b96cb2ab1aaf2a80d3d6c, type: 3}
+  minPathPercent: 0.45
+  idealPathPercent: 0.6
+  targetCornerRatio: 0.5
+  maxConsecutiveCorners: 3
+  compactnessPenalty: 1
+  pathCandidates: 40
+  showSolutionInEditor: 0
+  solutionGizmoColor: {r: 0.2, g: 0.9, b: 1, a: 0.9}
+  decoyCornerRatio: 0.5
+  minShortcutRatio: 0.75
+  decoyAttempts: 40
+  spreadSamples: 6
+  minWrongPathPercent: 0.6
+  generateOnAwake: 1
+  seed: 0
+  startMarker: {fileID: 1359218370}
+  endMarker: {fileID: 1308479418}
   debugLog: 0
 --- !u!1 &187138592
 GameObject:
@@ -10391,6 +10440,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 209544798}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -10844,6 +10895,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 222930238}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -11027,6 +11080,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 226944267}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -11400,6 +11455,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 230111298}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -12396,6 +12453,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 255875393}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -12578,6 +12637,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 263423295}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -13241,6 +13302,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 285059869}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -13669,6 +13732,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 297597560}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -13957,6 +14022,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 302449943}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -14301,6 +14368,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 325248677}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -14596,6 +14665,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 337151451}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -16129,6 +16200,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 390564229}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -16280,6 +16353,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 390857405}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -16811,6 +16886,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 407683731}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -17151,6 +17228,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 414049437}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -17302,6 +17381,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 414765396}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -17967,6 +18048,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 449897123}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -18272,6 +18355,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 454095761}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -18625,6 +18710,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -18916,6 +19002,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 483413175}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -19247,6 +19335,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 503125882}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -19668,6 +19758,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 515993420}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -19819,6 +19911,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 518073121}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -20009,6 +20103,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -20300,6 +20395,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 523484028}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -20451,6 +20548,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 525749980}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -21138,6 +21237,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 559055258}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -21289,6 +21390,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 562962216}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -21538,6 +21641,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -21842,6 +21946,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 579096141}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -22357,6 +22463,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 593541535}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -22508,6 +22616,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 595350171}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -22761,6 +22871,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 598539225}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -23108,6 +23220,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 610972515}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -23694,17 +23808,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b97305b441e73cf41ad8e7a9d3cfb389, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CircuitPuzzle
-  grid: {fileID: 623465317}
-  startPoint: {fileID: 595525778}
-  endPoint: {fileID: 1542568147}
-  victoryPanel: {fileID: 0}
+  tilePrefab: {fileID: 0}
   columns: 7
   rows: 7
-  startTileNumber: 1
-  endTileNumber: 28
-  autoDetectDirections: 1
-  startDirection: 3
-  endDirection: 1
+  detectGridFromScene: 1
+  startRow: -1
+  endRow: -1
+  autoFitCellSize: 0
+  straightSprite: {fileID: 21300000, guid: e3fc4039e51d3026188eb9806ac39bcb, type: 3}
+  cornerSprite: {fileID: 21300000, guid: 25d31b25296b96cb2ab1aaf2a80d3d6c, type: 3}
+  minPathPercent: 0.45
+  idealPathPercent: 0.6
+  targetCornerRatio: 0.5
+  maxConsecutiveCorners: 3
+  compactnessPenalty: 1
+  pathCandidates: 40
+  showSolutionInEditor: 0
+  solutionGizmoColor: {r: 0.2, g: 0.9, b: 1, a: 0.9}
+  decoyCornerRatio: 0.5
+  minShortcutRatio: 0.75
+  decoyAttempts: 40
+  spreadSamples: 6
+  minWrongPathPercent: 0.6
+  generateOnAwake: 1
+  seed: 0
+  startMarker: {fileID: 595525778}
+  endMarker: {fileID: 1542568147}
   debugLog: 0
 --- !u!114 &623465319
 MonoBehaviour:
@@ -24439,6 +24568,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 637637338}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -24617,6 +24748,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 645700062}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -25055,6 +25188,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 667396002}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -25580,6 +25715,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -26045,6 +26181,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 701452595}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -26240,6 +26378,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -27178,6 +27317,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 728131168}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -27329,6 +27470,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 734245372}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -27637,6 +27780,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -27847,6 +27991,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 747998540}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -28135,6 +28281,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 764367667}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -28318,6 +28466,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 770395815}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -28755,6 +28905,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 787118711}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -28906,6 +29058,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 791274506}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -29688,6 +29842,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 803587489}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -29951,6 +30107,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 804524032}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -30102,6 +30260,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 820603541}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -30253,6 +30413,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 821527212}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -30448,6 +30610,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -30627,6 +30790,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 825228492}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -30778,6 +30943,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 827082216}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -31894,6 +32061,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 851052798}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -32378,6 +32547,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 875835392}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -32605,6 +32776,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -32943,6 +33115,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 891805769}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -33094,6 +33268,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 892021505}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -33357,6 +33533,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 896044484}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -33831,6 +34009,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 917643735}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -33982,6 +34162,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 922292731}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -34245,6 +34427,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 929378356}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -35314,6 +35498,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 979189210}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -36875,6 +37061,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1025128920}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -37586,6 +37774,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1038069907}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -38231,6 +38421,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1057547622}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -38509,6 +38701,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1068024551}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 180
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -39305,6 +39499,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1094404210}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -39633,6 +39829,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1104933153}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -39923,6 +40121,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1108069473}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -40608,6 +40808,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1127878207}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -41154,6 +41356,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1133112334}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -41399,6 +41603,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1133571897}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -42094,6 +42300,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1176402343}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -42636,6 +42844,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1208031251}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -43308,6 +43518,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1223943581}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -43459,6 +43671,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1226003740}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -44515,6 +44729,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1287549891}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -45122,6 +45338,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1291450937}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -45304,6 +45522,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1295212030}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -45455,6 +45675,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1301800084}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -46137,6 +46359,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1317920091}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -46625,6 +46849,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1330102815}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -46935,6 +47161,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1343934370}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -47670,6 +47898,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1363281378}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -47821,6 +48051,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1364412917}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -47972,6 +48204,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1377650568}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -48235,6 +48469,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1383062875}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -48794,6 +49030,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1407602398}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -49199,6 +49437,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1429544579}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -49578,6 +49818,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1450082613}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -49729,6 +49971,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1458875768}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -49907,6 +50151,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1462962814}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -50197,6 +50443,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1475144920}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 180
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -50874,6 +51122,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1500279091}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -51131,6 +51381,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1502934373}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -51544,6 +51796,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1528004969}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -51807,6 +52061,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1534428517}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -52687,6 +52943,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1566225617}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -53309,6 +53567,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1592028025}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -53464,17 +53724,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b97305b441e73cf41ad8e7a9d3cfb389, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CircuitPuzzle
-  grid: {fileID: 1597002393}
-  startPoint: {fileID: 782688630}
-  endPoint: {fileID: 1006806950}
-  victoryPanel: {fileID: 0}
+  tilePrefab: {fileID: 0}
   columns: 7
   rows: 7
-  startTileNumber: 1
-  endTileNumber: 28
-  autoDetectDirections: 1
-  startDirection: 3
-  endDirection: 1
+  detectGridFromScene: 1
+  startRow: -1
+  endRow: -1
+  autoFitCellSize: 0
+  straightSprite: {fileID: 21300000, guid: e3fc4039e51d3026188eb9806ac39bcb, type: 3}
+  cornerSprite: {fileID: 21300000, guid: 25d31b25296b96cb2ab1aaf2a80d3d6c, type: 3}
+  minPathPercent: 0.45
+  idealPathPercent: 0.6
+  targetCornerRatio: 0.5
+  maxConsecutiveCorners: 3
+  compactnessPenalty: 1
+  pathCandidates: 40
+  showSolutionInEditor: 0
+  solutionGizmoColor: {r: 0.2, g: 0.9, b: 1, a: 0.9}
+  decoyCornerRatio: 0.5
+  minShortcutRatio: 0.75
+  decoyAttempts: 40
+  spreadSamples: 6
+  minWrongPathPercent: 0.6
+  generateOnAwake: 1
+  seed: 0
+  startMarker: {fileID: 782688630}
+  endMarker: {fileID: 1006806950}
   debugLog: 0
 --- !u!224 &1597002393
 RectTransform:
@@ -53867,6 +54142,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1604679134}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -54263,6 +54540,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1616297888}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -54703,6 +54982,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1630846820}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -55086,6 +55367,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -55453,6 +55735,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -56473,6 +56756,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1722525996}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -57084,6 +57369,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1754514234}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -57591,6 +57878,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1775217590}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -58090,6 +58379,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1793702831}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -58555,6 +58846,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 187138592}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -58734,6 +59026,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1808979898}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -58885,6 +59179,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1810091534}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -59526,6 +59822,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1831521302}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -59937,6 +60235,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1846500119}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -60343,6 +60643,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1855031521}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -60681,6 +60983,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1873832631}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -61047,6 +61351,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1883199913}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -61225,6 +61531,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1886734986}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -61737,6 +62045,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1899868181}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -61888,6 +62198,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1900827844}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -62039,6 +62351,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1904074160}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -62333,6 +62647,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1912904944}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -62484,6 +62800,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1920099057}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -62741,6 +63059,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1926182578}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -64376,6 +64696,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1955964746}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -64527,6 +64849,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1959123802}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -65029,6 +65353,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 1973291784}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -65545,6 +65871,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2015595231}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -65839,6 +66167,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2029814828}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -65990,6 +66320,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2033789329}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -66141,6 +66473,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2034020756}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -66849,6 +67183,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2050088383}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -68714,6 +69050,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2089916149}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -68897,6 +69235,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2095536927}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -69160,6 +69500,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2098691023}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -69559,6 +69901,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2117949257}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 0
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -70397,6 +70741,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2126782340}
   type: 1
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -70611,6 +70957,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2133393356}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 180
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
@@ -70874,6 +71222,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitTile
   image: {fileID: 2135589784}
   type: 0
+  straightSprite: {fileID: 0}
+  cornerSprite: {fileID: 0}
   rotation: 90
   poweredColor: {r: 0, g: 1, b: 0, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}

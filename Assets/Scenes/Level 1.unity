@@ -9252,6 +9252,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 1646430682}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -20454,6 +20455,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 1646430682}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -22636,6 +22638,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 1646430682}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -22859,6 +22862,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 1646430682}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -29435,6 +29439,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 1646430682}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3
@@ -37743,6 +37748,7 @@ MonoBehaviour:
   fuseTime: 0.5
   damage: 10000
   explosionVfxPrefab: {fileID: 1646430682}
+  explosionVfxOffset: {x: 0, y: 1, z: 0}
   explosionVfxLifetime: 5
   beepClip: {fileID: 8300000, guid: 37ceb436dfd5faf4aaf0ce39554fb2ce, type: 3}
   beepInterval: 3

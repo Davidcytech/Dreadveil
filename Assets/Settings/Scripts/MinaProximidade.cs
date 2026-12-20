@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.VFX;
@@ -13,6 +12,7 @@ public class MinaProximidade : MonoBehaviour
 
     [Header("Efeito Visual")]
     [SerializeField] private GameObject explosionVfxPrefab;
+    [SerializeField] private Vector3 explosionVfxOffset = new Vector3(0f, 0.5f, 0f);
     [SerializeField] private float explosionVfxLifetime = 5f;
 
     [Header("Som")]
@@ -97,7 +97,7 @@ public class MinaProximidade : MonoBehaviour
         {
             GameObject explosionInstance = Instantiate(
                 explosionVfxPrefab,
-                transform.position,
+                transform.position + explosionVfxOffset,
                 Quaternion.identity
             );
 
