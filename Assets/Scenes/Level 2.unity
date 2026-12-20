@@ -1668,6 +1668,15 @@ MonoBehaviour:
   maxEnergy: 100
   energyPerRegeneration: 25
   regenerationInterval: 5
+  animator: {fileID: 0}
+  deathTriggerName: Die
+  deathRestartDelay: 3
+  deathVfxPrefab: {fileID: 5059438107976189721, guid: e64f8c961195c7241a94b036d6f3bcc8, type: 3}
+  deathVfxOffset: {x: 0, y: 0.5, z: 0}
+  deathVfxLifetime: 5
+  fadeOutDuration: 1.2
+  spawnVfxAtStartOfFade: 0
+  visualRootsToHide: []
   footstepsAudio: {fileID: 23863407}
   initialStepDelay: 0.05
   stepInterval: 0.5

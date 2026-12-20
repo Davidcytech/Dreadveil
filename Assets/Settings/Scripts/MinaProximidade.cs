@@ -136,7 +136,7 @@ public class MinaProximidade : MonoBehaviour
 
             if (p != null)
             {
-                p.TakeDamage(damage);
+                p.TakeDamage(damage, Player.DamageSource.Mine);
             }
         }
 

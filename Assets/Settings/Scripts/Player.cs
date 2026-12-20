@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.VFX;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,11 +9,31 @@ using TMPro;
 
 public class Player : MonoBehaviour
 {
+    public enum DamageSource
+    {
+        Enemy,
+        Mine
+    }
+
     public float health = 100f;
     public float energy = 100f;
     public float maxEnergy = 100f;
     public float energyPerRegeneration = 25f;
     public float regenerationInterval = 5f;
+
+    [Header("Morte")]
+    public Animator animator;
+    public string deathTriggerName = "Die";
+    public float deathRestartDelay = 3f;
+
+    [Header("VFX de Morte (Minas)")]
+    public GameObject deathVfxPrefab;
+    public Vector3 deathVfxOffset = new Vector3(0f, 0.5f, 0f);
+    public float deathVfxLifetime = 5f;
+    [Min(0f)] public float fadeOutDuration = 1.2f;
+    public bool spawnVfxAtStartOfFade = false;
+    [Tooltip("Opcional. Se vazio, esconde os Renderers dos filhos (ou o GameObject do Animator).")]
+    public GameObject[] visualRootsToHide;
 
     private bool dead;
     private float regenerationTimer;
@@ -79,6 +100,9 @@ public class Player : MonoBehaviour
         playerController = GetComponent<vThirdPersonController>();
         crouchController = GetComponent<vCrouchController>();
 
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
         footstepsBlocked = false;
         stepTimer = 0f;
         wasMoving = false;
@@ -98,6 +122,9 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        if (dead)
+            return;
+
         if (timerEpoweup > 0f)
         {
             timerEpoweup -= Time.deltaTime;
@@ -107,7 +134,7 @@ public class Player : MonoBehaviour
         if (knifeTimer > 0f)
             knifeTimer -= Time.deltaTime;
 
-        if (!dead && Input.GetKeyDown(KeyCode.R))
+        if (Input.GetKeyDown(KeyCode.R))
         {
             if (knifeUnlocked)
             {
@@ -115,7 +142,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (!dead && Input.GetKeyDown(KeyCode.F))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             Debug.Log("F carregado. hasdynamite = " + hasdynamite);
 
@@ -146,7 +173,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (dead || footstepsBlocked)
+        if (footstepsBlocked)
         {
             if (footstepsAudio != null && footstepsAudio.isPlaying)
                 footstepsAudio.Stop();
@@ -201,9 +228,6 @@ public class Player : MonoBehaviour
 
         Vector3 targetPoint = ray.GetPoint(knifeAimDistance);
 
-        // A câmara fica atrás do player, por isso o raio passa primeiro pelo
-        // próprio player. Ignora tudo o que está antes do ponto de lançamento,
-        // o próprio player (e o modelo dele) e triggers.
         float minDistance = Mathf.Max(
             0f,
             Vector3.Dot(knifeSpawnPoint.position - ray.origin, ray.direction)
@@ -234,7 +258,6 @@ public class Player : MonoBehaviour
 
         Vector3 direction = (targetPoint - knifeSpawnPoint.position).normalized;
 
-        // Tira UMA cópia do stock e lança-a.
         GameObject knife = knifeStock[knifeStock.Count - 1];
         knifeStock.RemoveAt(knifeStock.Count - 1);
         knifeCount = knifeStock.Count;
@@ -261,7 +284,6 @@ public class Player : MonoBehaviour
         knifeTimer = knifeCooldown;
     }
 
-    // Cria as cópias da faca (uma por lançamento). O original nunca é usado nem destruído.
     private void CreateKnifeStock()
     {
         if (knifePrefab == null)
@@ -272,8 +294,6 @@ public class Player : MonoBehaviour
         for (int i = 0; i < amount; i++)
             knifeStock.Add(CreateKnifeCopy());
 
-        // Se o original é um objeto da cena com KnifeProjectile, desliga-o
-        // (as cópias já foram feitas) para ele não andar nem desaparecer.
         if (knifePrefab.scene.IsValid())
         {
             KnifeProjectile original = knifePrefab.GetComponent<KnifeProjectile>();
@@ -292,14 +312,12 @@ public class Player : MonoBehaviour
         copy.name = knifePrefab.name + "_Copia";
         copy.transform.SetParent(null);
 
-        // Mantém o tamanho que o original tem no mundo.
         copy.transform.localScale = knifePrefab.transform.lossyScale;
 
         copy.SetActive(false);
         return copy;
     }
 
-    // Para apanhar facas no mapa (opcional).
     public void AddKnives(int amount)
     {
         if (knifePrefab == null)
@@ -384,7 +402,6 @@ public class Player : MonoBehaviour
     {
         Vector3 myPos = transform.position;
 
-        // Inimigos à distância
         foreach (Enemy enemy in FindObjectsByType<Enemy>(FindObjectsSortMode.None))
         {
             if (enemy == null)
@@ -394,7 +411,6 @@ public class Player : MonoBehaviour
                 enemy.HearSound(myPos);
         }
 
-        // Inimigos melee
         foreach (EnemyMelee melee in FindObjectsByType<EnemyMelee>(FindObjectsSortMode.None))
         {
             if (melee == null)
@@ -419,9 +435,14 @@ public class Player : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        TakeDamage(damage, DamageSource.Enemy);
+    }
+
+    public void TakeDamage(float damage, DamageSource source)
+    {
         if (dead)
             return;
-        // comentario super sexy, meti aqui a cena do power up de escudo
+
         if (hasShieldPowerup)
         {
             hasShieldPowerup = false;
@@ -439,15 +460,107 @@ public class Player : MonoBehaviour
             if (footstepsAudio != null)
                 footstepsAudio.Stop();
 
-            StartCoroutine(RestartGame());
+            if (source == DamageSource.Mine)
+            {
+                LockMovementAndInput();
+                StartCoroutine(MineDeathSequence());
+            }
+            else
+            {
+                StartCoroutine(RestartGame());
 
-            Time.timeScale = 0f;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+                Time.timeScale = 0f;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
         }
     }
 
-    // Redução de energia
+    private IEnumerator MineDeathSequence()
+    {
+        Time.timeScale = 1f;
+
+        HideVisualRoots();
+        SpawnDeathVfx();
+
+        if (deathRestartDelay > 0f)
+            yield return new WaitForSeconds(deathRestartDelay);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        CheckpointData.DiscardPending();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    private void HideVisualRoots()
+    {
+        if (visualRootsToHide != null && visualRootsToHide.Length > 0)
+        {
+            foreach (GameObject root in visualRootsToHide)
+            {
+                if (root != null)
+                    root.SetActive(false);
+            }
+        }
+        else if (animator != null && animator.gameObject != gameObject)
+        {
+            animator.gameObject.SetActive(false);
+        }
+        else
+        {
+            foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+                r.enabled = false;
+        }
+    }
+
+    private void SpawnDeathVfx()
+    {
+        if (deathVfxPrefab == null)
+            return;
+
+        Vector3 spawnPos = transform.position + deathVfxOffset;
+        GameObject vfxInstance = Instantiate(deathVfxPrefab, spawnPos, Quaternion.identity);
+
+        VisualEffect vfx = vfxInstance.GetComponentInChildren<VisualEffect>();
+        if (vfx != null)
+            vfx.SendEvent("OnPlay");
+
+        ParticleSystem ps = vfxInstance.GetComponentInChildren<ParticleSystem>();
+        if (ps != null)
+            ps.Play();
+
+        if (deathVfxLifetime > 0f)
+            Destroy(vfxInstance, deathVfxLifetime);
+    }
+
+    private void LockMovementAndInput()
+    {
+        foreach (MonoBehaviour mb in GetComponentsInChildren<MonoBehaviour>(true))
+        {
+            if (mb == this)
+                continue;
+
+            string typeName = mb.GetType().Name;
+            if (typeName.StartsWith("vThirdPerson") || typeName.Contains("Controller") || typeName.Contains("Input"))
+                mb.enabled = false;
+        }
+
+        if (playerController != null)
+            playerController.enabled = false;
+
+        if (crouchController != null)
+            crouchController.enabled = false;
+
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true;
+        }
+    }
+
     private bool energyInhibited;
     private Coroutine inhibitionCoroutine;
 
@@ -485,7 +598,6 @@ public class Player : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    // implementacao do power up de energia
     public void EnergyPowerup(float duration)
     {
         if (inhibitionCoroutine != null)
@@ -499,14 +611,11 @@ public class Player : MonoBehaviour
         energy = maxEnergy;
     }
 
-    // Implementação do power up de escuro
-
     public void ShieldPowerup()
     {
         hasShieldPowerup = true;
     }
 
-    // Mostra/esconde o objeto. Ao mostrar, escreve a mensagem letra a letra.
     private void SetLongRangeText(bool visible)
     {
         if (longRangeAttackText == null)
@@ -524,7 +633,6 @@ public class Player : MonoBehaviour
             return;
         }
 
-        // Procura o componente de texto no próprio objeto ou nos filhos (mesmo desligados)
         TMP_Text label = longRangeAttackText.GetComponentInChildren<TMP_Text>(true);
 
         if (label == null)
@@ -533,7 +641,6 @@ public class Player : MonoBehaviour
             return;
         }
 
-        // Começa sem nenhuma letra visível, para não "piscar" a mensagem toda.
         label.text = longRangeAttackMessage;
         label.maxVisibleCharacters = 0;
 
@@ -541,7 +648,6 @@ public class Player : MonoBehaviour
 
         typingCoroutine = StartCoroutine(TypeText(label));
     }
-
 
     private IEnumerator TypeText(TMP_Text label)
     {
@@ -556,17 +662,13 @@ public class Player : MonoBehaviour
 
         label.maxVisibleCharacters = int.MaxValue;
 
-        // Aguarda 4 segundos depois de terminar de escrever.
         yield return new WaitForSecondsRealtime(4f);
 
-        // Esconde a mensagem.
         longRangeAttackText.SetActive(false);
 
         typingCoroutine = null;
     }
 
-
-    // IMPLEMENTEI A COISA DE APANHAR COLETAVEIS
     public void AddCollecatbel()
     {
         collectabelsOwend++;
@@ -581,7 +683,6 @@ public class Player : MonoBehaviour
         }
     }
 
-    // chamado pelo Checkpoint
     public void SaveCheckpoint(Vector3 pos, Quaternion rot)
     {
         CheckpointData.hasCheckpoint = true;
@@ -630,7 +731,6 @@ public class Player : MonoBehaviour
         Physics.SyncTransforms();
     }
 
-    // Chamado pelo MinigamePC2 quando o jogador ganha um minigame.
     public void AddMinigameCompleto()
     {
         minigamesCompletos++;
@@ -640,9 +740,9 @@ public class Player : MonoBehaviour
             BigDoorManager.Instance.AtualizarPortas(minigamesCompletos);
         else
             Debug.LogError("BigDoorManager.Instance é NULL!");
-            
-        if (ObjectiveHints.Instance != null)                      // NOVO
-        ObjectiveHints.Instance.MinigameConcluido(minigamesCompletos);
+
+        if (ObjectiveHints.Instance != null)
+            ObjectiveHints.Instance.MinigameConcluido(minigamesCompletos);
     }
 
     public void ApanharDinamite()
