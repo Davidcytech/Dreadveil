@@ -8,12 +8,10 @@ public class Dynamite : MonoBehaviour
     [Header("Checkpoint")]
     public string id = "Dinamite";
 
-    [Header("Textos")]                                                         // NOVO
-    public string textoApanhar = "[F] Dinamite";                             // NOVO
-    [TextArea]
-    public string dicaDepoisDeApanhar = "Esta dinamite pode destruir uma parede fragilizada.";  // NOVO
+    [Header("Textos")]
+    public string textoApanhar = "[F] Dinamite";
 
-    private bool promptVisivel;                                                // NOVO
+    private bool promptVisivel;
 
     void Start()
     {
@@ -34,7 +32,7 @@ public class Dynamite : MonoBehaviour
         float distancia = Vector3.Distance(transform.position, player.position);
         bool perto = distancia <= distanciaInteracao;
 
-        // NOVO: mostra/esconde o "F para apanhar"
+        // mostra/esconde o "F para apanhar"
         if (perto && !promptVisivel)
         {
             promptVisivel = true;
@@ -54,16 +52,13 @@ public class Dynamite : MonoBehaviour
                 scriptPlayer.ApanharDinamite();
                 CheckpointData.MarkDone(id);
 
-                EsconderPrompt();                                              // NOVO
-                if (ObjectiveHints.Instance != null)                           // NOVO
-                    ObjectiveHints.Instance.Mostrar(dicaDepoisDeApanhar);
+                EsconderPrompt();
 
                 Destroy(gameObject); 
             }
         }
     }
 
-    // NOVO
     void EsconderPrompt()
     {
         promptVisivel = false;
@@ -71,7 +66,7 @@ public class Dynamite : MonoBehaviour
             ObjectiveHints.Instance.EsconderPrompt(this);
     }
 
-    // NOVO: garante que o prompt não fica preso se o objeto desaparecer
+    // garante que o prompt não fica preso se o objeto desaparecer
     void OnDestroy()
     {
         if (promptVisivel)

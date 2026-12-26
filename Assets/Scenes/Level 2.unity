@@ -27276,6 +27276,58 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8093922486546020369, guid: 68bfedfd3b00ec94b9205b6e588465cd, type: 3}
+--- !u!1 &727221797
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 727221799}
+  - component: {fileID: 727221798}
+  m_Layer: 0
+  m_Name: DistorcaoEMP
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &727221798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727221797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e2e1a99f53e5d04183ce042b1ae0e0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InhibitionStatic
+  maxAlpha: 0.35
+  centerClear: 0.4
+  fadeInSpeed: 8
+  fadeOutSpeed: 2
+  minDuration: 1.5
+  noiseWidth: 160
+  noiseHeight: 90
+  noiseInterval: 0.05
+--- !u!4 &727221799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727221797}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -20.4, y: 3.65641, z: -3.82788}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &728131164
 GameObject:
   m_ObjectHideFlags: 0
@@ -74836,3 +74888,4 @@ SceneRoots:
   - {fileID: 68583602}
   - {fileID: 1208221088}
   - {fileID: 187138595}
+  - {fileID: 727221799}
