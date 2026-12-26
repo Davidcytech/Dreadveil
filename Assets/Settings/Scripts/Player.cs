@@ -35,6 +35,12 @@ public class Player : MonoBehaviour
     [Tooltip("Opcional. Se vazio, esconde os Renderers dos filhos (ou o GameObject do Animator).")]
     public GameObject[] visualRootsToHide;
 
+    [Header("VFX da Inibição")]
+    [Tooltip("Explosão que aparece à volta do player quando é inibido e fica no sítio")]
+    public GameObject inhibitionEffectPrefab;
+    public Vector3 inhibitionEffectOffset = new Vector3(0f, 0.05f, 0f);
+    public float inhibitionEffectLifetime = 3f;
+
     private bool dead;
     private float regenerationTimer;
 
@@ -566,6 +572,10 @@ public class Player : MonoBehaviour
 
     public void InhibitEnergy(float duration)
     {
+        // Só cria o efeito quando é atingido agora (se já estava inibido, não repete)
+        if (!energyInhibited && !dead && !energyEpowerup)
+            CreateInhibitionEffect();
+
         if (inhibitionCoroutine != null)
             StopCoroutine(inhibitionCoroutine);
 
@@ -587,6 +597,35 @@ public class Player : MonoBehaviour
         energy = savedEnergy;
         energyInhibited = false;
         inhibitionCoroutine = null;
+    }
+
+    // Cria a explosão no sítio onde o player está, e fica lá parada
+    private void CreateInhibitionEffect()
+    {
+        if (inhibitionEffectPrefab == null)
+            return;
+
+        GameObject effect = Instantiate(
+            inhibitionEffectPrefab,
+            transform.position + inhibitionEffectOffset,
+            Quaternion.identity
+        );
+
+        // Liga tudo e manda tocar
+        effect.SetActive(false);
+        effect.SetActive(true);
+
+        foreach (Transform child in effect.GetComponentsInChildren<Transform>(true))
+            child.gameObject.SetActive(true);
+
+        foreach (VisualEffect vfx in effect.GetComponentsInChildren<VisualEffect>(true))
+            vfx.Play();
+
+        foreach (ParticleSystem ps in effect.GetComponentsInChildren<ParticleSystem>(true))
+            ps.Play();
+
+        if (inhibitionEffectLifetime > 0f)
+            Destroy(effect, inhibitionEffectLifetime);
     }
 
     private IEnumerator RestartGame()
