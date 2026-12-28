@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 // Mostra os objetivos num gadget improvisado (abre com uma tecla) e prompts de interação.
 // O gadget é só visual: não tem botões nem reage ao rato.
@@ -92,6 +95,28 @@ public class ObjectiveHints : MonoBehaviour
     private GUIStyle estiloAviso;
     private GUIStyle estiloLabel;
 
+    private const float TrocaMensagemTerminal = 1.35f;
+    private const float DuracaoResultadoTerminal = 3.65f;
+    private const float DuracaoEntradaTerminal = 0.24f;
+    private const float DuracaoFadeTexto = 0.16f;
+    private const float DuracaoSaidaTerminal = 0.25f;
+    private const float PiscadelasPorSegundo = 2f;
+    private static readonly Vector2 Centro = new Vector2(0.5f, 0.5f);
+
+    private static readonly Color FundoTerminal = new Color32(9, 22, 27, 249);
+    private static readonly Color BordaTerminal = new Color32(54, 118, 112, 255);
+    private static readonly Color DestaqueTerminal = new Color32(129, 241, 196, 255);
+
+    private CanvasGroup resultadoTerminal;
+    private RectTransform areaResultadoTerminal;
+    private RectTransform painelTerminal;
+    private RectTransform barraTerminal;
+    private TextMeshProUGUI tituloTerminal;
+    private TextMeshProUGUI estadoPortao;
+    private float inicioResultadoTerminal = float.NegativeInfinity;
+    private string textoTerminaisRestantes;
+    private bool todosTerminaisHackeados;
+
     void Awake()
     {
         Instance = this;
@@ -141,6 +166,158 @@ public class ObjectiveHints : MonoBehaviour
         abertura = Mathf.MoveTowards(abertura, aberto ? 1f : 0f, Time.unscaledDeltaTime * velocidadeAnimacao);
 
         AtualizarFalhas();
+        AtualizarResultadoTerminal();
+    }
+
+    // Chamado pelo Player quando ganhas um minigame.
+    public void MinigameConcluido(int total)
+    {
+        int faltam = Mathf.Max(0, minigamesTotal - total);
+        textoTerminaisRestantes = faltam switch
+        {
+            0 => "0 TERMINAIS EM FALTA",
+            1 => "FALTA 1 TERMINAL",
+            _ => $"FALTAM {faltam} TERMINAIS"
+        };
+        todosTerminaisHackeados = faltam == 0;
+        if (resultadoTerminal == null)
+            CriarPainelTerminal();
+        tituloTerminal.text = "TERMINAL HACKEADO";
+        estadoPortao.gameObject.SetActive(false);
+        inicioResultadoTerminal = Time.unscaledTime;
+        resultadoTerminal.gameObject.SetActive(true);
+        AtualizarPainelTerminal(0f);
+    }
+
+    private void AtualizarResultadoTerminal()
+    {
+        if (resultadoTerminal == null || !resultadoTerminal.gameObject.activeSelf)
+            return;
+
+        float tempo = Time.unscaledTime - inicioResultadoTerminal;
+        if (tempo >= DuracaoResultadoTerminal)
+            resultadoTerminal.gameObject.SetActive(false);
+        else
+            AtualizarPainelTerminal(tempo);
+    }
+
+    void OnDisable()
+    {
+        if (resultadoTerminal != null)
+            resultadoTerminal.gameObject.SetActive(false);
+    }
+
+    void OnDestroy()
+    {
+        if (resultadoTerminal != null)
+            Destroy(resultadoTerminal.gameObject);
+
+        if (Instance == this)
+            Instance = null;
+    }
+
+    private void CriarPainelTerminal()
+    {
+        var overlay = new GameObject("Resultado do terminal", typeof(RectTransform), typeof(Canvas),
+            typeof(CanvasScaler), typeof(CanvasGroup));
+        SceneManager.MoveGameObjectToScene(overlay, gameObject.scene);
+        var canvas = overlay.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 100;
+        var scaler = overlay.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1280f, 720f);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        resultadoTerminal = overlay.GetComponent<CanvasGroup>();
+        resultadoTerminal.alpha = 0f;
+        resultadoTerminal.interactable = false;
+        resultadoTerminal.blocksRaycasts = false;
+        areaResultadoTerminal = (RectTransform)overlay.transform;
+
+        CriarElementoTerminal<Image>("Escurecimento", areaResultadoTerminal, Vector2.zero, Vector2.one)
+            .color = new Color(0f, 0f, 0f, 0.45f);
+
+        var borda = CriarElementoTerminal<Image>("Painel", areaResultadoTerminal, Centro, Centro);
+        borda.color = BordaTerminal;
+        painelTerminal = borda.rectTransform;
+        painelTerminal.pivot = Centro;
+
+        var fundo = CriarElementoTerminal<Image>("Fundo", painelTerminal, Vector2.zero, Vector2.one);
+        fundo.color = FundoTerminal;
+        fundo.rectTransform.offsetMin = Vector2.one;
+        fundo.rectTransform.offsetMax = -Vector2.one;
+
+        CriarElementoTerminal<Image>("Friso superior", painelTerminal, new Vector2(0f, 0.982f),
+            new Vector2(0.10f, 1f)).color = DestaqueTerminal;
+        CriarElementoTerminal<Image>("Friso inferior", painelTerminal, new Vector2(0.90f, 0f),
+            new Vector2(1f, 0.018f)).color = DestaqueTerminal;
+        var barra = CriarElementoTerminal<Image>("Tempo restante", painelTerminal, Vector2.zero,
+            new Vector2(1f, 0.009f));
+        barra.color = new Color(DestaqueTerminal.r, DestaqueTerminal.g, DestaqueTerminal.b, 0.45f);
+        barraTerminal = barra.rectTransform;
+
+        tituloTerminal = CriarElementoTerminal<TextMeshProUGUI>("Mensagem", painelTerminal,
+            Vector2.zero, Vector2.one);
+        tituloTerminal.alignment = TextAlignmentOptions.Center;
+        tituloTerminal.fontStyle = FontStyles.Bold;
+        tituloTerminal.textWrappingMode = TextWrappingModes.NoWrap;
+        tituloTerminal.enableAutoSizing = true;
+        tituloTerminal.fontSizeMin = 10f;
+        tituloTerminal.fontSizeMax = 50f;
+        tituloTerminal.margin = Vector4.zero;
+        tituloTerminal.rectTransform.offsetMin = new Vector2(18f, 0f);
+        tituloTerminal.rectTransform.offsetMax = new Vector2(-18f, 0f);
+
+        estadoPortao = CriarElementoTerminal<TextMeshProUGUI>("Estado do portão", painelTerminal,
+            new Vector2(0f, 0.08f), new Vector2(1f, 0.25f));
+        estadoPortao.alignment = TextAlignmentOptions.Center;
+        estadoPortao.fontSize = 17f;
+        estadoPortao.color = new Color32(156, 191, 186, 255);
+        estadoPortao.text = "O PORTÃO ESTÁ ABERTO";
+    }
+
+    private void AtualizarPainelTerminal(float tempo)
+    {
+        float entrada = Mathf.SmoothStep(0f, 1f, tempo / DuracaoEntradaTerminal);
+        float saida = Mathf.Clamp01((DuracaoResultadoTerminal - tempo) / DuracaoSaidaTerminal);
+        resultadoTerminal.alpha = entrada * saida;
+        Rect area = areaResultadoTerminal.rect;
+        float largura = Mathf.Min(620f, Mathf.Min(area.width * 0.86f, area.height * 2.4f));
+        painelTerminal.sizeDelta = new Vector2(largura * Mathf.Lerp(0.7f, 1f, entrada), largura * 0.25f);
+
+        float progresso = Mathf.Clamp01(tempo / DuracaoResultadoTerminal);
+        barraTerminal.anchorMax = new Vector2(1f - progresso, 0.009f);
+
+        bool mostrarContagem = tempo >= TrocaMensagemTerminal;
+        float fadeTexto = Mathf.Clamp01(Mathf.Abs(tempo - TrocaMensagemTerminal) / DuracaoFadeTexto);
+        float tempoDaMensagem = mostrarContagem ? tempo - TrocaMensagemTerminal : tempo;
+        float pulso = 0.5f + 0.5f * Mathf.Cos(tempoDaMensagem * PiscadelasPorSegundo * 2f * Mathf.PI);
+        float piscar = Mathf.Lerp(0.18f, 1f, Mathf.SmoothStep(0f, 1f, pulso));
+        if (mostrarContagem && tituloTerminal.text != textoTerminaisRestantes)
+            tituloTerminal.text = textoTerminaisRestantes;
+        tituloTerminal.color = new Color(DestaqueTerminal.r, DestaqueTerminal.g, DestaqueTerminal.b,
+            fadeTexto * piscar);
+
+        bool mostrarPortao = mostrarContagem && todosTerminaisHackeados;
+        if (estadoPortao.gameObject.activeSelf != mostrarPortao)
+            estadoPortao.gameObject.SetActive(mostrarPortao);
+        estadoPortao.alpha = fadeTexto;
+    }
+
+    private static T CriarElementoTerminal<T>(string nome, RectTransform pai, Vector2 minimo, Vector2 maximo)
+        where T : Graphic
+    {
+        var objeto = new GameObject(nome, typeof(RectTransform));
+        var rect = (RectTransform)objeto.transform;
+        rect.SetParent(pai, false);
+        rect.anchorMin = minimo;
+        rect.anchorMax = maximo;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        var elemento = objeto.AddComponent<T>();
+        elemento.raycastTarget = false;
+        return elemento;
     }
 
     // Decide quando o ecrã falha e faz a luz tremer
@@ -267,7 +444,7 @@ public class ObjectiveHints : MonoBehaviour
             DesenharTextoAviso(areaPrompt, promptTexto);
         }
 
-        if (abertura > 0.01f)
+        if (abertura > 0.01f && (resultadoTerminal == null || !resultadoTerminal.gameObject.activeSelf))
             DesenharGadget();
     }
 

@@ -259,7 +259,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &9524560
@@ -2047,7 +2047,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &29028649
@@ -2454,7 +2454,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &29957426
@@ -3538,7 +3538,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &71164061
@@ -5016,7 +5016,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &103795181
@@ -5169,7 +5169,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &107129387
@@ -5529,7 +5529,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &118156742
@@ -6951,7 +6951,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &137639722
@@ -7248,7 +7248,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &140894862
@@ -7778,7 +7778,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &152903517
@@ -7931,7 +7931,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &153701681
@@ -8084,7 +8084,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &154258371
@@ -8605,7 +8605,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &166158650
@@ -8878,7 +8878,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &170090336
@@ -9031,7 +9031,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &175001668
@@ -9294,7 +9294,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &182221958
@@ -9447,7 +9447,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &182970901
@@ -9810,7 +9810,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 485, y: 485}
+  m_SizeDelta: {x: 490, y: 490}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &186856962
 MonoBehaviour:
@@ -9832,8 +9832,8 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 65, y: 65}
-  m_Spacing: {x: 5, y: 5}
+  m_CellSize: {x: 70, y: 70}
+  m_Spacing: {x: 0, y: 0}
   m_Constraint: 1
   m_ConstraintCount: 7
 --- !u!114 &186856963
@@ -10455,7 +10455,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &209544797
@@ -10910,7 +10910,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &222930237
@@ -11095,7 +11095,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &226944266
@@ -11470,7 +11470,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &230111297
@@ -12468,7 +12468,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &255875392
@@ -12652,7 +12652,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &263423294
@@ -13317,7 +13317,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &285059868
@@ -13747,7 +13747,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &297597559
@@ -14037,7 +14037,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &302449942
@@ -14383,7 +14383,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &325248676
@@ -14680,7 +14680,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &337151450
@@ -16215,7 +16215,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &390564228
@@ -16368,7 +16368,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &390857404
@@ -16901,7 +16901,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &407683730
@@ -17243,7 +17243,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &414049436
@@ -17396,7 +17396,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &414765395
@@ -18063,7 +18063,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &449897122
@@ -18370,7 +18370,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &454095760
@@ -19017,7 +19017,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &483413174
@@ -19350,7 +19350,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &503125881
@@ -19773,7 +19773,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &515993419
@@ -19926,7 +19926,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &518073120
@@ -20410,7 +20410,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &523484027
@@ -20563,7 +20563,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &525749979
@@ -21252,7 +21252,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &559055257
@@ -21405,7 +21405,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &562962215
@@ -21961,7 +21961,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &579096140
@@ -22478,7 +22478,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &593541534
@@ -22631,7 +22631,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &595350170
@@ -22886,7 +22886,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &598539224
@@ -23235,7 +23235,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &610972514
@@ -23806,7 +23806,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 485, y: 485}
+  m_SizeDelta: {x: 490, y: 490}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &623465318
 MonoBehaviour:
@@ -23867,8 +23867,8 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 65, y: 65}
-  m_Spacing: {x: 5, y: 5}
+  m_CellSize: {x: 70, y: 70}
+  m_Spacing: {x: 0, y: 0}
   m_Constraint: 1
   m_ConstraintCount: 7
 --- !u!1 &627638736 stripped
@@ -24583,7 +24583,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &637637337
@@ -24763,7 +24763,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &645700061
@@ -25203,7 +25203,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &667396001
@@ -26196,7 +26196,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &701452594
@@ -27384,7 +27384,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &728131167
@@ -27537,7 +27537,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &734245371
@@ -28058,7 +28058,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &747998539
@@ -28348,7 +28348,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &764367666
@@ -28533,7 +28533,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &770395814
@@ -28972,7 +28972,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &787118710
@@ -29125,7 +29125,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &791274505
@@ -29909,7 +29909,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &803587488
@@ -30174,7 +30174,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &804524031
@@ -30327,7 +30327,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &820603540
@@ -30480,7 +30480,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &821527211
@@ -30857,7 +30857,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &825228491
@@ -31010,7 +31010,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &827082215
@@ -32128,7 +32128,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &851052797
@@ -32614,7 +32614,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &875835391
@@ -33182,7 +33182,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &891805768
@@ -33335,7 +33335,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &892021504
@@ -33600,7 +33600,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &896044483
@@ -33724,7 +33724,7 @@ RectTransform:
   m_GameObject: {fileID: 896809176}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1.8044399, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 181309831}
@@ -34076,7 +34076,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &917643734
@@ -34229,7 +34229,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &922292730
@@ -34494,7 +34494,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &929378355
@@ -35565,7 +35565,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &979189209
@@ -37128,7 +37128,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1025128919
@@ -37841,7 +37841,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1038069906
@@ -38488,7 +38488,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1057547621
@@ -38768,7 +38768,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 180
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1068024550
@@ -39566,7 +39566,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1094404209
@@ -39896,7 +39896,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1104933152
@@ -40188,7 +40188,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1108069472
@@ -40875,7 +40875,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1127878206
@@ -41423,7 +41423,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1133112333
@@ -41670,7 +41670,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!1 &1139430392 stripped
@@ -42367,7 +42367,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1176402342
@@ -42581,7 +42581,7 @@ RectTransform:
   m_GameObject: {fileID: 1200983513}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1.8044349, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1243532567}
@@ -42911,7 +42911,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1208031250
@@ -43585,7 +43585,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1223943580
@@ -43738,7 +43738,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1226003739
@@ -44796,7 +44796,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1287549890
@@ -45405,7 +45405,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1291450936
@@ -45589,7 +45589,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1295212029
@@ -45742,7 +45742,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1301800083
@@ -46426,7 +46426,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1317920090
@@ -46916,7 +46916,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1330102814
@@ -47228,7 +47228,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1343934369
@@ -47965,7 +47965,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1363281377
@@ -48118,7 +48118,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1364412916
@@ -48271,7 +48271,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1377650567
@@ -48536,7 +48536,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1383062874
@@ -49097,7 +49097,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1407602397
@@ -49504,7 +49504,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1429544578
@@ -49885,7 +49885,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1450082612
@@ -50038,7 +50038,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1458875767
@@ -50218,7 +50218,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1462962813
@@ -50510,7 +50510,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 180
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1475144919
@@ -51189,7 +51189,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1500279090
@@ -51448,7 +51448,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1502934372
@@ -51863,7 +51863,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1528004968
@@ -52128,7 +52128,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1534428516
@@ -53010,7 +53010,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1566225616
@@ -53359,7 +53359,7 @@ RectTransform:
   m_GameObject: {fileID: 1578885591}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1.8044399, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1212899256}
@@ -53634,7 +53634,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1592028024
@@ -53881,7 +53881,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 485, y: 485}
+  m_SizeDelta: {x: 490, y: 490}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1597002394
 MonoBehaviour:
@@ -53903,8 +53903,8 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 65, y: 65}
-  m_Spacing: {x: 5, y: 5}
+  m_CellSize: {x: 70, y: 70}
+  m_Spacing: {x: 0, y: 0}
   m_Constraint: 1
   m_ConstraintCount: 7
 --- !u!1 &1597983907
@@ -54209,7 +54209,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1604679133
@@ -54607,7 +54607,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1616297887
@@ -55049,7 +55049,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1630846819
@@ -56823,7 +56823,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1722525995
@@ -57436,7 +57436,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1754514233
@@ -57945,7 +57945,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1775217589
@@ -58446,7 +58446,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1793702830
@@ -59093,7 +59093,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1808979897
@@ -59246,7 +59246,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1810091533
@@ -59889,7 +59889,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1831521301
@@ -60302,7 +60302,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1846500118
@@ -60710,7 +60710,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1855031520
@@ -61050,7 +61050,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1873832630
@@ -61418,7 +61418,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1883199912
@@ -61598,7 +61598,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1886734985
@@ -62112,7 +62112,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1899868180
@@ -62265,7 +62265,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1900827843
@@ -62418,7 +62418,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1904074159
@@ -62714,7 +62714,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1912904943
@@ -62867,7 +62867,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1920099056
@@ -63126,7 +63126,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1926182577
@@ -64763,7 +64763,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1955964745
@@ -64916,7 +64916,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1959123801
@@ -65420,7 +65420,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &1973291783
@@ -65938,7 +65938,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2015595230
@@ -66234,7 +66234,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2029814827
@@ -66387,7 +66387,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2033789328
@@ -66540,7 +66540,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2034020755
@@ -67250,7 +67250,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2050088382
@@ -69117,7 +69117,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2089916148
@@ -69302,7 +69302,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2095536926
@@ -69567,7 +69567,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2098691022
@@ -69968,7 +69968,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 0
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2117949256
@@ -70808,7 +70808,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2126782339
@@ -71024,7 +71024,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 180
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2133393355
@@ -71289,7 +71289,7 @@ MonoBehaviour:
   straightSprite: {fileID: 0}
   cornerSprite: {fileID: 0}
   rotation: 90
-  poweredColor: {r: 0, g: 1, b: 0, a: 1}
+  poweredColor: {r: 0.3, g: 1, b: 0.6, a: 1}
   unpoweredColor: {r: 1, g: 1, b: 1, a: 1}
   isPowered: 0
 --- !u!114 &2135589783

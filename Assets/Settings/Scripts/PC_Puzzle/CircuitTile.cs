@@ -34,7 +34,6 @@ public class CircuitTile : MonoBehaviour
     public bool isPowered;
 
     private CircuitPuzzle puzzle;
-    private Outline glow;
 
     private int initialRotation;
     private bool initialSaved;
@@ -51,18 +50,6 @@ public class CircuitTile : MonoBehaviour
 
         if (image == null)
             image = GetComponent<Image>();
-
-        if (image != null)
-        {
-            glow = image.GetComponent<Outline>();
-
-            if (glow == null)
-                glow = image.gameObject.AddComponent<Outline>();
-
-            glow.effectColor = poweredColor;
-            glow.effectDistance = new Vector2(5, 5);
-            glow.enabled = false;
-        }
 
         // peças postas à mão também ficam com o sprite certo para o seu tipo
         ApplySprite();
@@ -185,9 +172,6 @@ public class CircuitTile : MonoBehaviour
 
         if (image != null)
             image.color = powered ? poweredColor : unpoweredColor;
-
-        if (glow != null)
-            glow.enabled = powered;
     }
 
     public void ResetTile()
