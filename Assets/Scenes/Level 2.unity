@@ -1471,7 +1471,7 @@ Transform:
   m_GameObject: {fileID: 23863395}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.719724, z: -0, w: 0.6942604}
-  m_LocalPosition: {x: -12.35, y: 0, z: 5.18}
+  m_LocalPosition: {x: 48.8, y: 0, z: 6.21}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1701,7 +1701,7 @@ MonoBehaviour:
   collectabelsNeeded: 5
   knifeUnlocked: 0
   minigamesCompletos: 0
-  hasdynamite: 0
+  hasdynamite: 1
 --- !u!82 &23863409
 AudioSource:
   m_ObjectHideFlags: 0
@@ -13583,7 +13583,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 11a603b2cc9feb945a732ef459eec107, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.19
+      value: 10.68
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 11a603b2cc9feb945a732ef459eec107, type: 3}
       propertyPath: m_LocalRotation.w
@@ -13659,11 +13659,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46dc93743d52b7f4d9e4474d9a24a343, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destroy
-  objetoDestruidoPrefab: {fileID: 4600668553026106283, guid: aa00e256449ad214ebad021a0b41c52d, type: 3}
+  objetoDestruidoPrefab: {fileID: 7399964841189159065, guid: 65603a401fc83754a98dbc723b6f5794, type: 3}
   dinamitePrefab: {fileID: 3046016352857881250, guid: 2a0a7812a057f0a44b32fd43e6c37100, type: 3}
   tempoParaExplodir: 3
-  offsetDinamite: {x: 0, y: 0, z: 0}
-  tempoParaLimpar: 10
+  offsetDinamite: {x: 0, y: -2.4, z: 0}
+  escalaDinamite: 3
+  tempoAteDesfazer: 1.5
+  forcaProjecao: 10
+  raioProjecao: 20
+  levantar: 1
+  rotacaoAleatoria: 5
+  pedacoQueFicaTambemVoa: 0
+  efeitoExplosaoPrefab: {fileID: 174886931871522387, guid: 426e544739ec11f4e8fd680189bb61ad, type: 3}
+  escalaEfeito: 1
+  duracaoEfeito: 4
+  somDinamite: {fileID: 8300000, guid: 7a4e3c5dea937af48bbacb0f4a6d5650, type: 3}
+  somExplosao: {fileID: 8300000, guid: 70eb1dc2f76db964291cadfc3b8942d5, type: 3}
+  somExplosao2: {fileID: 8300000, guid: a52a291291f0e604d8268ccf40256dec, type: 3}
+  volumeSons: 1
+  distanciaMinimaSom: 5
+  distanciaMaximaSom: 60
   jaExplodiu: 0
   distanciaInteracao: 3
   id: ParedeBoss
@@ -49428,10 +49443,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a058ea11fb88a6e4da3299da621bee5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveHints
+  objetivos: []
   minigamesTotal: 3
-  mensagemInicio: "O port\xE3o est\xE1 fechado, precisas de hackear os 3 terminais espalhados pela zona."
-  atrasoInicio: 1.5
-  duracao: 5
+  idDinamite: Dinamite
+  idParede: ParedeBoss
+  teclaAbrir: 106
+  velocidadeAnimacao: 6
+  rotacaoGadget: -2.5
+  falhasAtivas: 1
+  intensidadeFalhas: 1
+  intervaloMin: 1.5
+  intervaloMax: 4.5
   tamanhoFonte: 26
 --- !u!4 &1423774698
 Transform:
@@ -49828,7 +49850,6 @@ MonoBehaviour:
   distanciaInteracao: 3
   id: Dinamite
   textoApanhar: F para apanhar
-  dicaDepoisDeApanhar: Esta dinamite poderia destruir uma parede fragilizada.
 --- !u!1 &1450082609
 GameObject:
   m_ObjectHideFlags: 0
